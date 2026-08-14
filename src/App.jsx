@@ -78,10 +78,268 @@ ${message}`;
         overflowX: "hidden",
       }}
     >
+
+      {/* =====================================================
+          RESPONSIVE CSS
+      ===================================================== */}
+      <style>{`
+
+        * {
+          box-sizing: border-box;
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        body {
+          margin: 0;
+          padding: 0;
+        }
+
+        /* ================= DESKTOP ================= */
+
+        .desktop-nav {
+          display: flex;
+        }
+
+        .mobile-menu-button {
+          display: none;
+        }
+
+        .mobile-menu-popup {
+          display: none;
+        }
+
+        .mobile-overlay {
+          display: none;
+        }
+
+        .desktop-logo-image {
+          display: block;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 768px) {
+
+          /* NAVBAR */
+
+          .main-navbar {
+            padding: 8px 14px !important;
+            min-height: 58px;
+            height: 58px;
+          }
+
+          .desktop-logo-image {
+            display: none !important;
+          }
+
+          .school-title {
+            font-size: 18px !important;
+            color: #ffffff !important;
+            letter-spacing: 0 !important;
+          }
+
+          .school-logo-mobile {
+            display: flex !important;
+          }
+
+          .desktop-nav {
+            display: none !important;
+          }
+
+          .mobile-menu-button {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            font-size: 27px !important;
+            border-radius: 8px;
+          }
+
+          .mobile-menu-button:hover {
+            background-color: rgba(255,255,255,0.1) !important;
+          }
+
+          /* MOBILE POPUP */
+
+          .mobile-menu-popup {
+            display: block !important;
+            position: fixed !important;
+            top: 68px !important;
+            left: 12px !important;
+            right: 12px !important;
+            background: linear-gradient(
+              135deg,
+              #123b5d,
+              #075985
+            ) !important;
+            border: 1px solid #38bdf8 !important;
+            border-radius: 16px !important;
+            padding: 10px !important;
+            box-shadow:
+              0 20px 50px rgba(0,0,0,0.45),
+              0 0 20px rgba(56,189,248,0.15) !important;
+            z-index: 9999 !important;
+            animation: popupSlide 0.2s ease-out;
+          }
+
+          .mobile-menu-link {
+            display: flex !important;
+            align-items: center;
+            justify-content: space-between;
+            color: white !important;
+            text-decoration: none !important;
+            font-size: 16px !important;
+            font-weight: 600 !important;
+            padding: 15px 16px !important;
+            border-radius: 10px !important;
+            transition: all 0.2s ease;
+          }
+
+          .mobile-menu-link:hover {
+            background-color: rgba(255,255,255,0.14) !important;
+            color: #67e8f9 !important;
+          }
+
+          .mobile-menu-link:active {
+            background-color: rgba(255,255,255,0.20) !important;
+          }
+
+          .mobile-link-arrow {
+            color: #67e8f9;
+            font-size: 18px;
+          }
+
+          .mobile-overlay {
+            display: block !important;
+            position: fixed !important;
+            inset: 0 !important;
+            background-color: rgba(0,0,0,0.40) !important;
+            z-index: 9998 !important;
+          }
+
+          /* HOME */
+
+          #home {
+            padding: 65px 20px !important;
+          }
+
+          .home-content {
+            flex-direction: column !important;
+            gap: 35px !important;
+          }
+
+          .home-left {
+            min-width: 100% !important;
+            max-width: 100% !important;
+          }
+
+          .home-title {
+            font-size: 34px !important;
+          }
+
+          .home-description {
+            font-size: 15px !important;
+          }
+
+          .home-image-wrapper {
+            min-width: 100% !important;
+          }
+
+          .home-main-image {
+            height: 260px !important;
+          }
+
+          .home-mobile-popups {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 10px !important;
+            margin-top: 14px !important;
+          }
+
+          .home-popup {
+            width: 100% !important;
+          }
+
+          /* SECTIONS */
+
+          #about,
+          #programs,
+          #facilities,
+          #admission,
+          #gallery,
+          #contact {
+            padding-left: 20px !important;
+            padding-right: 20px !important;
+          }
+
+          #about h2,
+          #programs h2,
+          #facilities h2,
+          #admission h2,
+          #gallery h2,
+          #contact h2 {
+            font-size: 30px !important;
+          }
+
+          /* FOOTER */
+
+          footer {
+            padding: 45px 20px 20px !important;
+          }
+
+          .footer-container {
+            flex-direction: column !important;
+            gap: 35px !important;
+          }
+
+          /* CONTACT */
+
+          .contact-card {
+            padding: 25px !important;
+          }
+
+          /* GALLERY */
+
+          .gallery-image {
+            height: 230px !important;
+          }
+        }
+
+        @media (min-width: 769px) {
+
+          .school-logo-mobile {
+            display: flex;
+          }
+
+          .home-mobile-popups {
+            display: none;
+          }
+
+        }
+
+        @keyframes popupSlide {
+          from {
+            opacity: 0;
+            transform: translateY(-10px) scale(0.98);
+          }
+
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+
+      `}</style>
+
       {/* =====================================================
           NAVBAR
       ===================================================== */}
       <nav
+        className="main-navbar"
         style={{
           display: "flex",
           justifyContent: "space-between",
@@ -96,7 +354,10 @@ ${message}`;
           borderBottom: "1px solid rgba(109, 101, 101, 0.1)",
         }}
       >
-        {/* LOGO */}
+
+        {/* =================================================
+            LOGO / SCHOOL NAME
+        ================================================= */}
         <div
           style={{
             display: "flex",
@@ -104,7 +365,10 @@ ${message}`;
             gap: "12px",
           }}
         >
+
+          {/* DESKTOP IMAGE */}
           <img
+            className="desktop-logo-image"
             src={schoolLogo}
             alt="Holy Faith School Logo"
             style={{
@@ -114,11 +378,24 @@ ${message}`;
               borderRadius: "8px",
               backgroundColor: "white",
               padding: "3px",
-              boxSizing: "border-box",
             }}
           />
 
+          {/* MOBILE ICON */}
+          <div
+            className="school-logo-mobile"
+            style={{
+              display: "none",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "25px",
+            }}
+          >
+            🏫
+          </div>
+
           <h2
+            className="school-title"
             style={{
               color: "#0ddf3a",
               margin: 0,
@@ -131,11 +408,12 @@ ${message}`;
           </h2>
         </div>
 
-        {/* DESKTOP NAVIGATION */}
+        {/* =================================================
+            DESKTOP NAVIGATION
+        ================================================= */}
         <div
           className="desktop-nav"
           style={{
-            display: "flex",
             gap: "24px",
             alignItems: "center",
           }}
@@ -156,7 +434,9 @@ ${message}`;
           ))}
         </div>
 
-        {/* MOBILE MENU BUTTON */}
+        {/* =================================================
+            MOBILE MENU BUTTON
+        ================================================= */}
         <button
           className="mobile-menu-button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -166,68 +446,45 @@ ${message}`;
             backgroundColor: "transparent",
             border: "none",
             color: "white",
-            fontSize: "30px",
             cursor: "pointer",
-            padding: "5px 10px",
+            padding: "5px",
           }}
         >
           {mobileMenuOpen ? "✕" : "☰"}
         </button>
 
-        {/* MOBILE MENU */}
+        {/* =================================================
+            MOBILE OVERLAY
+        ================================================= */}
         {mobileMenuOpen && (
-          <>
-            <div
-              onClick={closeMobileMenu}
-              style={{
-                position: "fixed",
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                backgroundColor: "rgba(0,0,0,0.45)",
-                zIndex: -1,
-              }}
-            />
+          <div
+            className="mobile-overlay"
+            onClick={closeMobileMenu}
+          />
+        )}
 
-            <div
-              className="mobile-menu-popup"
-              style={{
-                position: "absolute",
-                top: "78px",
-                left: "12px",
-                right: "12px",
-                backgroundColor: "#080b12",
-                borderRadius: "14px",
-                padding: "10px",
-                boxShadow: "0 15px 35px rgba(0,0,0,0.45)",
-                border: "1px solid #263244",
-              }}
-            >
-              {navItems.map(([item, target], index) => (
-                <a
-                  key={item}
-                  href={`#${target}`}
-                  onClick={closeMobileMenu}
-                  style={{
-                    display: "block",
-                    color: "white",
-                    textDecoration: "none",
-                    fontWeight: "600",
-                    fontSize: "16px",
-                    padding: "15px 16px",
-                    borderBottom:
-                      index === navItems.length - 1
-                        ? "none"
-                        : "1px solid #1f2937",
-                    borderRadius: "8px",
-                  }}
-                >
-                  {item}
-                </a>
-              ))}
-            </div>
-          </>
+        {/* =================================================
+            MOBILE POPUP MENU
+        ================================================= */}
+        {mobileMenuOpen && (
+          <div className="mobile-menu-popup">
+
+            {navItems.map(([item, target]) => (
+              <a
+                key={item}
+                href={`#${target}`}
+                onClick={closeMobileMenu}
+                className="mobile-menu-link"
+              >
+                <span>{item}</span>
+
+                <span className="mobile-link-arrow">
+                  →
+                </span>
+              </a>
+            ))}
+
+          </div>
         )}
       </nav>
 
@@ -243,6 +500,7 @@ ${message}`;
         }}
       >
         <div
+          className="home-content"
           style={{
             maxWidth: "1200px",
             margin: "0 auto",
@@ -253,8 +511,10 @@ ${message}`;
             flexWrap: "wrap",
           }}
         >
-          {/* LEFT CONTENT */}
+
+          {/* LEFT */}
           <div
+            className="home-left"
             style={{
               flex: "1",
               minWidth: "300px",
@@ -262,6 +522,7 @@ ${message}`;
             }}
           >
             <h1
+              className="home-title"
               style={{
                 fontSize: "42px",
                 fontWeight: "800",
@@ -295,12 +556,12 @@ ${message}`;
             />
 
             <p
+              className="home-description"
               style={{
                 margin: "0 0 35px",
                 color: "#64748B",
                 fontSize: "17px",
                 lineHeight: "1.8",
-                maxWidth: "540px",
               }}
             >
               Holy Faith School in Moghalpura, Peddapalli is a
@@ -320,18 +581,13 @@ ${message}`;
                 borderRadius: "8px",
                 textDecoration: "none",
                 fontWeight: "700",
-                fontSize: "16px",
-                boxShadow:
-                  "0 5px 15px rgba(47,142,38,0.25)",
               }}
             >
               Enquire Now
             </a>
           </div>
 
-          {/* =================================================
-              RIGHT IMAGE + 3 MOBILE POPUPS
-          ================================================= */}
+          {/* RIGHT IMAGE */}
           <div
             style={{
               flex: "1",
@@ -348,8 +604,9 @@ ${message}`;
                 maxWidth: "520px",
               }}
             >
-              {/* MAIN IMAGE */}
+
               <div
+                className="home-main-image"
                 style={{
                   width: "100%",
                   height: "360px",
@@ -373,57 +630,123 @@ ${message}`;
                 />
               </div>
 
-              {/* =================================================
-                  THREE POPUPS
-              ================================================= */}
-              <div className="home-mobile-popups">
+              {/* MOBILE POPUPS */}
+              <div
+                className="home-mobile-popups"
+                style={{
+                  display: "none",
+                }}
+              >
 
-                {/* POPUP 1 */}
-                <div className="home-popup">
-                  <span className="popup-icon">
+                <div
+                  className="home-popup"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "12px",
+                    padding: "13px 15px",
+                    backgroundColor: "#123b5d",
+                    border: "1px solid #38bdf8",
+                    borderRadius: "12px",
+                    color: "white",
+                  }}
+                >
+                  <span style={{ fontSize: "24px" }}>
                     🏫
                   </span>
 
                   <div>
-                    <strong>
+                    <strong
+                      style={{
+                        display: "block",
+                        fontSize: "14px",
+                      }}
+                    >
                       Modern Classrooms
                     </strong>
 
-                    <small>
+                    <small
+                      style={{
+                        color: "#bae6fd",
+                        fontSize: "12px",
+                      }}
+                    >
                       Smart learning environment
                     </small>
                   </div>
                 </div>
 
-                {/* POPUP 2 */}
-                <div className="home-popup">
-                  <span className="popup-icon">
+                <div
+                  className="home-popup"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "12px",
+                    padding: "13px 15px",
+                    backgroundColor: "#123b5d",
+                    border: "1px solid #38bdf8",
+                    borderRadius: "12px",
+                    color: "white",
+                  }}
+                >
+                  <span style={{ fontSize: "24px" }}>
                     👩‍🏫
                   </span>
 
                   <div>
-                    <strong>
+                    <strong
+                      style={{
+                        display: "block",
+                        fontSize: "14px",
+                      }}
+                    >
                       Expert Teachers
                     </strong>
 
-                    <small>
+                    <small
+                      style={{
+                        color: "#bae6fd",
+                        fontSize: "12px",
+                      }}
+                    >
                       Experienced teachers
                     </small>
                   </div>
                 </div>
 
-                {/* POPUP 3 */}
-                <div className="home-popup">
-                  <span className="popup-icon">
+                <div
+                  className="home-popup"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "12px",
+                    padding: "13px 15px",
+                    backgroundColor: "#123b5d",
+                    border: "1px solid #38bdf8",
+                    borderRadius: "12px",
+                    color: "white",
+                  }}
+                >
+                  <span style={{ fontSize: "24px" }}>
                     ⭐
                   </span>
 
                   <div>
-                    <strong>
+                    <strong
+                      style={{
+                        display: "block",
+                        fontSize: "14px",
+                      }}
+                    >
                       Quality Education
                     </strong>
 
-                    <small>
+                    <small
+                      style={{
+                        color: "#bae6fd",
+                        fontSize: "12px",
+                      }}
+                    >
                       Learning with values
                     </small>
                   </div>
@@ -463,103 +786,50 @@ ${message}`;
             margin: "0 auto",
           }}
         >
-          <div style={{ marginBottom: "45px" }}>
-            <h3
+          {[
+            [
+              "Premier Learning!",
+              `Holy Faith School provides quality education from Nursery to Class 10, combining modern teaching methods with value-based learning. We focus on holistic development, helping students build knowledge, confidence, leadership, and strong character to become responsible citizens of tomorrow. The primary goal is to groom today's young minds into leaders of tomorrow and thereby create a better society. The teaching methodology is rooted in understanding and not just academic scores alone.`,
+            ],
+            [
+              "Superior Infrastructure!",
+              `Over the years, our school has grown in both excellence and reputation by providing a safe, supportive, and modern learning environment. We have highly skilled and experienced teachers, CCTV surveillance for student safety, spacious playgrounds for sports and activities, and well-developed infrastructure with all essential amenities to support quality education and overall student development.`,
+            ],
+            [
+              "Transforming Talent into Successful Careers",
+              `Since Some Years, Holy Faith School has been rewriting the success stories of many children. We provide quality education, modern teaching methods, interactive learning, and personality development to prepare students for future competitive exams and successful careers.`,
+            ],
+          ].map(([title, text]) => (
+            <div
+              key={title}
               style={{
-                fontSize: "28px",
-                fontWeight: "800",
-                color: "#2f8e26",
-                margin: "0 0 18px",
+                marginBottom: "45px",
               }}
             >
-              Premier Learning!
-            </h3>
+              <h3
+                style={{
+                  fontSize: "28px",
+                  fontWeight: "800",
+                  color: "#2f8e26",
+                  margin: "0 0 18px",
+                }}
+              >
+                {title}
+              </h3>
 
-            <p
-              style={{
-                fontSize: "17px",
-                lineHeight: "1.8",
-                color: "#374151",
-                textAlign: "justify",
-                margin: 0,
-              }}
-            >
-              Holy Faith School provides quality education from
-              Nursery to Class 10, combining modern teaching
-              methods with value-based learning. We focus on
-              holistic development, helping students build
-              knowledge, confidence, leadership, and strong
-              character to become responsible citizens of
-              tomorrow. The primary goal is to groom today's
-              young minds into leaders of tomorrow and thereby
-              create a better society. The teaching methodology
-              is rooted in understanding and not just academic
-              scores alone.
-            </p>
-          </div>
-
-          <div style={{ marginBottom: "45px" }}>
-            <h3
-              style={{
-                fontSize: "28px",
-                fontWeight: "800",
-                color: "#2f8e26",
-                margin: "0 0 18px",
-              }}
-            >
-              Superior Infrastructure!
-            </h3>
-
-            <p
-              style={{
-                fontSize: "17px",
-                lineHeight: "1.8",
-                color: "#374151",
-                textAlign: "justify",
-                margin: 0,
-              }}
-            >
-              Over the years, our school has grown in both
-              excellence and reputation by providing a safe,
-              supportive, and modern learning environment. We
-              have highly skilled and experienced teachers, CCTV
-              surveillance for student safety, spacious
-              playgrounds for sports and activities, and
-              well-developed infrastructure with all essential
-              amenities to support quality education and overall
-              student development.
-            </p>
-          </div>
-
-          <div>
-            <h3
-              style={{
-                fontSize: "28px",
-                fontWeight: "800",
-                color: "#2f8e26",
-                margin: "0 0 18px",
-              }}
-            >
-              Transforming Talent into Successful Careers
-            </h3>
-
-            <p
-              style={{
-                fontSize: "17px",
-                lineHeight: "1.8",
-                color: "#374151",
-                textAlign: "justify",
-                margin: 0,
-              }}
-            >
-              Since Some Years, Holy Faith School has been
-              rewriting the success stories of many children. We
-              provide quality education, modern teaching methods,
-              interactive learning, and personality development
-              to prepare students for future competitive exams
-              and successful careers.
-            </p>
-          </div>
+              <p
+                style={{
+                  fontSize: "17px",
+                  lineHeight: "1.8",
+                  color: "#374151",
+                  textAlign: "justify",
+                  margin: 0,
+                }}
+              >
+                {text}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -591,7 +861,6 @@ ${message}`;
             height: "4px",
             backgroundColor: "#2f8e26",
             margin: "0 auto 25px",
-            borderRadius: "2px",
           }}
         />
 
@@ -645,8 +914,6 @@ ${message}`;
                 padding: "30px",
                 borderRadius: "16px",
                 border: "1px solid #87d132",
-                boxShadow:
-                  "0 10px 25px rgba(0,0,0,0.20)",
                 minHeight: "240px",
               }}
             >
@@ -697,8 +964,6 @@ ${message}`;
               padding: "30px",
               borderRadius: "16px",
               border: "1px solid #87d132",
-              boxShadow:
-                "0 10px 25px rgba(0,0,0,0.20)",
               minHeight: "300px",
             }}
           >
@@ -720,8 +985,6 @@ ${message}`;
             <h3
               style={{
                 fontSize: "24px",
-                fontWeight: "700",
-                margin: "0 0 15px",
                 color: "#ffffff",
               }}
             >
@@ -731,9 +994,7 @@ ${message}`;
             <p
               style={{
                 color: "#f3f4f6",
-                fontSize: "15px",
                 lineHeight: "1.7",
-                margin: "0 0 15px",
               }}
             >
               Strong academic curriculum focusing on
@@ -744,10 +1005,8 @@ ${message}`;
               style={{
                 listStyleType: "none",
                 padding: 0,
-                margin: 0,
                 color: "#f3f4f6",
                 lineHeight: "2",
-                fontSize: "15px",
               }}
             >
               <li>✓ English</li>
@@ -766,8 +1025,6 @@ ${message}`;
               padding: "30px",
               borderRadius: "16px",
               border: "1px solid #87d132",
-              boxShadow:
-                "0 10px 25px rgba(0,0,0,0.20)",
               minHeight: "300px",
             }}
           >
@@ -789,8 +1046,6 @@ ${message}`;
             <h3
               style={{
                 fontSize: "24px",
-                fontWeight: "700",
-                margin: "0 0 15px",
                 color: "#ffffff",
               }}
             >
@@ -800,10 +1055,8 @@ ${message}`;
             <p
               style={{
                 color: "#f3f4f6",
-                fontSize: "15px",
                 lineHeight: "1.7",
                 textAlign: "justify",
-                margin: 0,
               }}
             >
               Our dedicated handwriting program helps children
@@ -820,8 +1073,6 @@ ${message}`;
               padding: "30px",
               borderRadius: "16px",
               border: "1px solid #87d132",
-              boxShadow:
-                "0 10px 25px rgba(0,0,0,0.20)",
               minHeight: "300px",
             }}
           >
@@ -843,8 +1094,6 @@ ${message}`;
             <h3
               style={{
                 fontSize: "24px",
-                fontWeight: "700",
-                margin: "0 0 15px",
                 color: "#ffffff",
               }}
             >
@@ -854,10 +1103,8 @@ ${message}`;
             <p
               style={{
                 color: "#f3f4f6",
-                fontSize: "15px",
                 lineHeight: "1.7",
                 textAlign: "justify",
-                margin: 0,
               }}
             >
               Key benefits of our abacus training include fast
@@ -895,7 +1142,6 @@ ${message}`;
             <h2
               style={{
                 fontSize: "36px",
-                fontWeight: "700",
                 color: "#2F8E26",
               }}
             >
@@ -908,7 +1154,6 @@ ${message}`;
                 height: "4px",
                 backgroundColor: "#87D132",
                 margin: "0 auto 24px",
-                borderRadius: "2px",
               }}
             />
 
@@ -917,8 +1162,6 @@ ${message}`;
                 color: "#64748B",
                 fontSize: "17px",
                 lineHeight: "1.8",
-                maxWidth: "800px",
-                margin: "0 auto",
               }}
             >
               We provide a safe, supportive, and modern
@@ -998,9 +1241,7 @@ ${message}`;
                 <h3
                   style={{
                     fontSize: "21px",
-                    fontWeight: "700",
                     color: "#1F2937",
-                    margin: "0 0 12px",
                   }}
                 >
                   {title}
@@ -1011,7 +1252,6 @@ ${message}`;
                     color: "#64748B",
                     fontSize: "15px",
                     lineHeight: "1.7",
-                    margin: 0,
                   }}
                 >
                   {text}
@@ -1031,9 +1271,7 @@ ${message}`;
           >
             <p
               style={{
-                margin: 0,
                 color: "#374151",
-                fontSize: "16px",
                 lineHeight: "1.8",
               }}
             >
@@ -1074,7 +1312,6 @@ ${message}`;
             <h2
               style={{
                 fontSize: "38px",
-                fontWeight: "800",
                 color: "#2F8E26",
               }}
             >
@@ -1087,7 +1324,6 @@ ${message}`;
                 height: "4px",
                 backgroundColor: "#fb7185",
                 margin: "0 auto",
-                borderRadius: "10px",
               }}
             />
           </div>
@@ -1102,7 +1338,6 @@ ${message}`;
             <h3
               style={{
                 fontSize: "32px",
-                fontWeight: "800",
                 color: "#080707c6",
               }}
             >
@@ -1112,7 +1347,6 @@ ${message}`;
             <p
               style={{
                 fontSize: "19px",
-                fontWeight: "600",
                 color: "#0a0f09be",
                 lineHeight: "1.8",
               }}
@@ -1132,11 +1366,6 @@ ${message}`;
               Admission to Holy Faith School follows a structured
               process that ensures a fair and transparent
               selection for students.
-              <br />
-              <br />
-              Parents are requested to follow the admission steps
-              given below and contact the school admissions
-              office for further details.
             </p>
           </div>
 
@@ -1174,8 +1403,6 @@ ${message}`;
                   padding: "30px 20px",
                   borderRadius: "16px",
                   textAlign: "center",
-                  boxShadow:
-                    "0 10px 25px rgba(0,0,0,0.2)",
                   border: "2px solid #fb7185",
                   minHeight: "150px",
                 }}
@@ -1202,8 +1429,6 @@ ${message}`;
                   style={{
                     fontSize: "19px",
                     margin: 0,
-                    fontWeight: "700",
-                    lineHeight: "1.5",
                   }}
                 >
                   {step}
@@ -1223,9 +1448,7 @@ ${message}`;
           >
             <p
               style={{
-                margin: 0,
                 color: "#374151",
-                fontSize: "16px",
                 lineHeight: "1.8",
               }}
             >
@@ -1262,7 +1485,6 @@ ${message}`;
             <h2
               style={{
                 fontSize: "38px",
-                fontWeight: "800",
                 color: "#2F8E26",
               }}
             >
@@ -1275,14 +1497,11 @@ ${message}`;
                 height: "4px",
                 backgroundColor: "#87D132",
                 margin: "0 auto 20px",
-                borderRadius: "10px",
               }}
             />
 
             <p
               style={{
-                maxWidth: "750px",
-                margin: "0 auto",
                 color: "#64748B",
                 fontSize: "17px",
                 lineHeight: "1.8",
@@ -1326,11 +1545,10 @@ ${message}`;
                   borderRadius: "16px",
                   overflow: "hidden",
                   border: "1px solid #E5E7EB",
-                  boxShadow:
-                    "0 8px 25px rgba(0,0,0,0.06)",
                 }}
               >
                 <div
+                  className="gallery-image"
                   style={{
                     width: "100%",
                     height: "280px",
@@ -1352,7 +1570,6 @@ ${message}`;
                     style={{
                       fontSize: "21px",
                       color: "#1F2937",
-                      marginBottom: "12px",
                     }}
                   >
                     {title}
@@ -1361,9 +1578,7 @@ ${message}`;
                   <p
                     style={{
                       color: "#64748B",
-                      fontSize: "15px",
                       lineHeight: "1.7",
-                      margin: 0,
                     }}
                   >
                     {text}
@@ -1384,9 +1599,7 @@ ${message}`;
           >
             <p
               style={{
-                margin: 0,
                 color: "#374151",
-                fontSize: "16px",
                 lineHeight: "1.8",
               }}
             >
@@ -1413,7 +1626,6 @@ ${message}`;
         <h2
           style={{
             fontSize: "36px",
-            fontWeight: "700",
             textAlign: "center",
             color: "#2F8E26",
           }}
@@ -1441,243 +1653,194 @@ ${message}`;
             gap: "35px",
           }}
         >
+
           {/* SCHOOL CONTACT */}
           <div
+            className="contact-card"
             style={{
               backgroundColor: "#1e293b",
               padding: "40px",
               borderRadius: "20px",
-              boxShadow:
-                "0 15px 35px rgba(0,0,0,0.15)",
             }}
           >
             <h3
               style={{
                 color: "#25D366",
                 fontSize: "25px",
-                marginBottom: "30px",
               }}
             >
               School Contact Details
             </h3>
 
-            <div style={{ marginBottom: "25px" }}>
-              <h4 style={{ color: "white" }}>
-                📍 Address
-              </h4>
+            <h4 style={{ color: "white" }}>
+              📍 Address
+            </h4>
 
-              <a
-                href="https://www.google.com/search?q=HOLY+FAITH+SCHOOL%2C+Moghalpura%2C+Peddapalli%2C+Telangana"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  color: "#9ca3af",
-                  lineHeight: "1.7",
-                  textDecoration: "none",
-                }}
-              >
-                J97H+63G, Moghalpura,
-                <br />
-                Peddapalli, Telangana 505172
-              </a>
-            </div>
+            <a
+              href="https://www.google.com/search?q=HOLY+FAITH+SCHOOL%2C+Moghalpura%2C+Peddapalli%2C+Telangana"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: "#9ca3af",
+                lineHeight: "1.7",
+                textDecoration: "none",
+              }}
+            >
+              J97H+63G, Moghalpura,
+              <br />
+              Peddapalli, Telangana 505172
+            </a>
 
-            <div style={{ marginBottom: "25px" }}>
-              <h4 style={{ color: "white" }}>
-                📞 Phone
-              </h4>
+            <h4 style={{ color: "white" }}>
+              📞 Phone
+            </h4>
 
-              <a
-                href="tel:+916304480283"
-                style={{
-                  color: "#25D366",
-                  fontWeight: "600",
-                  textDecoration: "none",
-                }}
-              >
-                +91 63044 80283
-              </a>
-            </div>
+            <a
+              href="tel:+916304480283"
+              style={{
+                color: "#25D366",
+                fontWeight: "600",
+                textDecoration: "none",
+              }}
+            >
+              +91 63044 80283
+            </a>
 
-            <div style={{ marginBottom: "25px" }}>
-              <h4 style={{ color: "white" }}>
-                📧 Email
-              </h4>
+            <h4 style={{ color: "white" }}>
+              📧 Email
+            </h4>
 
-              <p style={{ color: "#9ca3af" }}>
-                holyfaithschoolpdpl@gmail.com
-              </p>
-            </div>
+            <p style={{ color: "#9ca3af" }}>
+              holyfaithschoolpdpl@gmail.com
+            </p>
 
-            <div style={{ marginBottom: "25px" }}>
-              <h4 style={{ color: "white" }}>
-                🕘 School Timings
-              </h4>
+            <h4 style={{ color: "white" }}>
+              🕘 School Timings
+            </h4>
 
-              <p style={{ color: "#9ca3af" }}>
-                8:00 AM – 5:00 PM
-              </p>
-            </div>
+            <p style={{ color: "#9ca3af" }}>
+              8:00 AM – 5:00 PM
+            </p>
 
-            <div>
-              <h4 style={{ color: "white" }}>
-                🎓 Classes
-              </h4>
+            <h4 style={{ color: "white" }}>
+              🎓 Classes
+            </h4>
 
-              <p style={{ color: "#9ca3af" }}>
-                Nursery to 10th Class
-              </p>
-            </div>
+            <p style={{ color: "#9ca3af" }}>
+              Nursery to 10th Class
+            </p>
           </div>
 
           {/* SEND MESSAGE */}
           <div
+            className="contact-card"
             style={{
               backgroundColor: "#1e293b",
               padding: "40px",
               borderRadius: "20px",
-              boxShadow:
-                "0 15px 35px rgba(0,0,0,0.15)",
             }}
           >
             <h3
               style={{
                 color: "#25D366",
                 fontSize: "25px",
-                marginBottom: "30px",
               }}
             >
               Send us a message
             </h3>
 
             {/* NAME */}
-            <div style={{ marginBottom: "20px" }}>
-              <label
-                style={{
-                  display: "block",
-                  color: "#94a3b8",
-                  marginBottom: "8px",
-                }}
-              >
-                Name
-              </label>
+            <label style={{ color: "#94a3b8" }}>
+              Name
+            </label>
 
-              <input
-                type="text"
-                value={name}
-                onChange={(e) =>
-                  setName(e.target.value)
-                }
-                placeholder="Your Name"
-                style={{
-                  width: "100%",
-                  padding: "14px",
-                  borderRadius: "8px",
-                  border: "1px solid #475569",
-                  backgroundColor: "#0f172a",
-                  color: "white",
-                  boxSizing: "border-box",
-                  fontSize: "15px",
-                }}
-              />
-            </div>
+            <input
+              type="text"
+              value={name}
+              onChange={(e) =>
+                setName(e.target.value)
+              }
+              placeholder="Your Name"
+              style={{
+                width: "100%",
+                padding: "14px",
+                margin: "8px 0 20px",
+                borderRadius: "8px",
+                border: "1px solid #475569",
+                backgroundColor: "#0f172a",
+                color: "white",
+              }}
+            />
 
             {/* EMAIL */}
-            <div style={{ marginBottom: "20px" }}>
-              <label
-                style={{
-                  display: "block",
-                  color: "#94a3b8",
-                  marginBottom: "8px",
-                }}
-              >
-                Email
-              </label>
+            <label style={{ color: "#94a3b8" }}>
+              Email
+            </label>
 
-              <input
-                type="email"
-                value={email}
-                onChange={(e) =>
-                  setEmail(e.target.value)
-                }
-                placeholder="Your Email"
-                style={{
-                  width: "100%",
-                  padding: "14px",
-                  borderRadius: "8px",
-                  border: "1px solid #475569",
-                  backgroundColor: "#0f172a",
-                  color: "white",
-                  boxSizing: "border-box",
-                  fontSize: "15px",
-                }}
-              />
-            </div>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) =>
+                setEmail(e.target.value)
+              }
+              placeholder="Your Email"
+              style={{
+                width: "100%",
+                padding: "14px",
+                margin: "8px 0 20px",
+                borderRadius: "8px",
+                border: "1px solid #475569",
+                backgroundColor: "#0f172a",
+                color: "white",
+              }}
+            />
 
             {/* PHONE */}
-            <div style={{ marginBottom: "20px" }}>
-              <label
-                style={{
-                  display: "block",
-                  color: "#94a3b8",
-                  marginBottom: "8px",
-                }}
-              >
-                Phone
-              </label>
+            <label style={{ color: "#94a3b8" }}>
+              Phone
+            </label>
 
-              <input
-                type="tel"
-                value={phone}
-                onChange={(e) =>
-                  setPhone(e.target.value)
-                }
-                placeholder="Your Phone Number"
-                style={{
-                  width: "100%",
-                  padding: "14px",
-                  borderRadius: "8px",
-                  border: "1px solid #475569",
-                  backgroundColor: "#0f172a",
-                  color: "white",
-                  boxSizing: "border-box",
-                  fontSize: "15px",
-                }}
-              />
-            </div>
+            <input
+              type="tel"
+              value={phone}
+              onChange={(e) =>
+                setPhone(e.target.value)
+              }
+              placeholder="Your Phone Number"
+              style={{
+                width: "100%",
+                padding: "14px",
+                margin: "8px 0 20px",
+                borderRadius: "8px",
+                border: "1px solid #475569",
+                backgroundColor: "#0f172a",
+                color: "white",
+              }}
+            />
 
             {/* MESSAGE */}
-            <div style={{ marginBottom: "25px" }}>
-              <label
-                style={{
-                  display: "block",
-                  color: "#94a3b8",
-                  marginBottom: "8px",
-                }}
-              >
-                Message
-              </label>
+            <label style={{ color: "#94a3b8" }}>
+              Message
+            </label>
 
-              <textarea
-                value={message}
-                onChange={(e) =>
-                  setMessage(e.target.value)
-                }
-                placeholder="Write your message..."
-                rows={5}
-                style={{
-                  width: "100%",
-                  padding: "14px",
-                  borderRadius: "8px",
-                  border: "1px solid #475569",
-                  backgroundColor: "#0f172a",
-                  color: "white",
-                  boxSizing: "border-box",
-                  fontSize: "15px",
-                  resize: "vertical",
-                }}
-              />
-            </div>
+            <textarea
+              value={message}
+              onChange={(e) =>
+                setMessage(e.target.value)
+              }
+              placeholder="Write your message..."
+              rows={5}
+              style={{
+                width: "100%",
+                padding: "14px",
+                margin: "8px 0 25px",
+                borderRadius: "8px",
+                border: "1px solid #475569",
+                backgroundColor: "#0f172a",
+                color: "white",
+                resize: "vertical",
+              }}
+            />
 
             {/* WHATSAPP */}
             <button
@@ -1712,6 +1875,7 @@ ${message}`;
         }}
       >
         <div
+          className="footer-container"
           style={{
             display: "flex",
             flexWrap: "wrap",
@@ -1720,6 +1884,7 @@ ${message}`;
             margin: "0 auto",
           }}
         >
+
           {/* BRAND */}
           <div style={{ flex: "1 1 250px" }}>
             <div
@@ -1727,7 +1892,6 @@ ${message}`;
                 display: "flex",
                 alignItems: "center",
                 gap: "12px",
-                marginBottom: "12px",
               }}
             >
               <img
@@ -1739,7 +1903,6 @@ ${message}`;
                   objectFit: "contain",
                   backgroundColor: "white",
                   borderRadius: "6px",
-                  padding: "2px",
                 }}
               />
 
@@ -1747,7 +1910,6 @@ ${message}`;
                 style={{
                   color: "white",
                   fontSize: "22px",
-                  margin: 0,
                 }}
               >
                 Holy Faith High School
@@ -1758,7 +1920,6 @@ ${message}`;
               style={{
                 color: "#25D366",
                 fontSize: "12px",
-                letterSpacing: "1px",
                 textTransform: "uppercase",
               }}
             >
