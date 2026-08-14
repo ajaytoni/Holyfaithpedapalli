@@ -30,7 +30,9 @@ Phone: ${phone}
 Message:
 ${message}`;
 
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+      text
+    )}`;
 
     window.open(url, "_blank");
   };
@@ -77,7 +79,6 @@ ${message}`;
           RESPONSIVE CSS
       ===================================================== */}
       <style>{`
-
         * {
           box-sizing: border-box;
         }
@@ -148,6 +149,10 @@ ${message}`;
           display: block;
         }
 
+        .school-logo-mobile {
+          display: none;
+        }
+
         /* =====================================================
            HOME
         ===================================================== */
@@ -189,8 +194,7 @@ ${message}`;
 
         .facility-grid {
           display: grid;
-          grid-template-columns:
-            repeat(3, minmax(0, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 25px;
         }
 
@@ -210,8 +214,7 @@ ${message}`;
 
         .admission-steps {
           display: grid;
-          grid-template-columns:
-            repeat(5, minmax(0, 1fr));
+          grid-template-columns: repeat(5, minmax(0, 1fr));
           gap: 20px;
         }
 
@@ -225,8 +228,7 @@ ${message}`;
 
         .gallery-grid {
           display: grid;
-          grid-template-columns:
-            repeat(3, minmax(0, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 25px;
         }
 
@@ -250,8 +252,7 @@ ${message}`;
 
         .footer-container {
           display: grid;
-          grid-template-columns:
-            1.2fr 0.8fr 1.2fr;
+          grid-template-columns: 1.2fr 0.8fr 1.2fr;
           gap: 50px;
           max-width: 1200px;
           margin: 0 auto;
@@ -267,22 +268,39 @@ ${message}`;
 
           .main-navbar {
             padding: 8px 14px !important;
-            min-height: 58px;
-            height: 58px;
+            min-height: 64px;
+            height: 64px;
           }
 
           .desktop-logo-image {
             display: none !important;
           }
 
+          /* ACTUAL SCHOOL LOGO ON MOBILE */
+
+          .school-logo-mobile {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+          }
+
+          .school-logo-mobile img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 7px;
+            background-color: white;
+            padding: 2px;
+            display: block;
+          }
+
           .school-title {
             font-size: 18px !important;
             color: #ffffff !important;
             letter-spacing: 0 !important;
-          }
-
-          .school-logo-mobile {
-            display: flex !important;
           }
 
           .desktop-nav {
@@ -302,7 +320,7 @@ ${message}`;
           .mobile-menu-popup {
             display: block !important;
             position: fixed !important;
-            top: 68px !important;
+            top: 74px !important;
             left: 12px !important;
             right: 12px !important;
             background: linear-gradient(
@@ -314,8 +332,8 @@ ${message}`;
             border-radius: 16px !important;
             padding: 10px !important;
             box-shadow:
-              0 20px 50px rgba(0,0,0,0.45),
-              0 0 20px rgba(56,189,248,0.15) !important;
+              0 20px 50px rgba(0, 0, 0, 0.45),
+              0 0 20px rgba(56, 189, 248, 0.15) !important;
             z-index: 9999 !important;
             animation: popupSlide 0.2s ease-out;
           }
@@ -341,7 +359,7 @@ ${message}`;
             display: block !important;
             position: fixed !important;
             inset: 0 !important;
-            background-color: rgba(0,0,0,0.40) !important;
+            background-color: rgba(0, 0, 0, 0.40) !important;
             z-index: 9998 !important;
           }
 
@@ -500,12 +518,6 @@ ${message}`;
           }
         }
 
-        @media (min-width: 769px) {
-          .school-logo-mobile {
-            display: flex;
-          }
-        }
-
         @keyframes popupSlide {
           from {
             opacity: 0;
@@ -517,7 +529,6 @@ ${message}`;
             transform: translateY(0) scale(1);
           }
         }
-
       `}</style>
 
       {/* =====================================================
@@ -537,11 +548,9 @@ ${message}`;
           position: "sticky",
           top: 0,
           zIndex: 1000,
-          borderBottom:
-            "1px solid rgba(109, 101, 101, 0.1)",
+          borderBottom: "1px solid rgba(109, 101, 101, 0.1)",
         }}
       >
-
         {/* LOGO */}
 
         <div
@@ -551,6 +560,7 @@ ${message}`;
             gap: "12px",
           }}
         >
+          {/* DESKTOP LOGO */}
 
           <img
             className="desktop-logo-image"
@@ -566,16 +576,14 @@ ${message}`;
             }}
           />
 
-          <div
-            className="school-logo-mobile"
-            style={{
-              display: "none",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "25px",
-            }}
-          >
-            🏫
+          {/* MOBILE LOGO
+              NO EMOJI - ACTUAL SCHOOL LOGO */}
+
+          <div className="school-logo-mobile">
+            <img
+              src={schoolLogo}
+              alt="Holy Faith School Logo"
+            />
           </div>
 
           <h2
@@ -658,6 +666,7 @@ ${message}`;
                 className="mobile-menu-link"
               >
                 <span>{item}</span>
+
                 <span className="mobile-link-arrow">
                   →
                 </span>
@@ -680,13 +689,11 @@ ${message}`;
         }}
       >
         <div className="section-container">
-
           <div className="home-content">
 
             {/* LEFT CONTENT */}
 
             <div className="home-left">
-
               <h1
                 className="home-title"
                 style={{
@@ -752,13 +759,11 @@ ${message}`;
               >
                 Enquire Now
               </a>
-
             </div>
 
             {/* RIGHT IMAGE */}
 
             <div className="home-image-column">
-
               <div className="home-image-wrapper">
 
                 <div
@@ -788,6 +793,8 @@ ${message}`;
 
                 <div className="home-mobile-popups">
 
+                  {/* MODERN CLASSROOMS */}
+
                   <div
                     style={{
                       display: "flex",
@@ -800,9 +807,21 @@ ${message}`;
                       color: "white",
                     }}
                   >
-                    <span style={{ fontSize: "24px" }}>
-                      🏫
-                    </span>
+                    {/* SCHOOL LOGO INSTEAD OF EMOJI */}
+
+                    <img
+                      src={schoolLogo}
+                      alt="School Logo"
+                      style={{
+                        width: "38px",
+                        height: "38px",
+                        objectFit: "contain",
+                        borderRadius: "6px",
+                        backgroundColor: "white",
+                        padding: "2px",
+                        flexShrink: 0,
+                      }}
+                    />
 
                     <div>
                       <strong
@@ -824,6 +843,8 @@ ${message}`;
                       </small>
                     </div>
                   </div>
+
+                  {/* EXPERT TEACHERS */}
 
                   <div
                     style={{
@@ -861,6 +882,8 @@ ${message}`;
                       </small>
                     </div>
                   </div>
+
+                  {/* QUALITY EDUCATION */}
 
                   <div
                     style={{
@@ -921,7 +944,6 @@ ${message}`;
         <div className="section-container">
 
           <div className="section-heading">
-
             <h2
               style={{
                 fontSize: "36px",
@@ -931,7 +953,6 @@ ${message}`;
             >
               About Us
             </h2>
-
           </div>
 
           <div className="matter">
@@ -1026,8 +1047,8 @@ ${message}`;
                 fontSize: "17px",
               }}
             >
-              Our programs are designed to provide children with
-              a strong foundation for learning, creativity,
+              Our programs are designed to provide children
+              with a strong foundation for learning, creativity,
               confidence, discipline, and overall development.
             </p>
 
@@ -1216,9 +1237,9 @@ ${message}`;
                 }}
               >
                 Our dedicated handwriting program helps children
-                improve neatness and clarity, develop correct pencil
-                grip, increase writing speed, strengthen fine motor
-                skills, and build confidence in writing.
+                improve neatness and clarity, develop correct
+                pencil grip, increase writing speed, strengthen
+                fine motor skills, and build confidence in writing.
               </p>
             </div>
 
@@ -1370,7 +1391,6 @@ ${message}`;
                     "0 8px 25px rgba(0,0,0,0.06)",
                 }}
               >
-
                 <div
                   style={{
                     width: "55px",
@@ -1408,7 +1428,6 @@ ${message}`;
                 >
                   {text}
                 </p>
-
               </div>
             ))}
 
@@ -1480,8 +1499,6 @@ ${message}`;
 
           </div>
 
-          {/* INTRODUCTION */}
-
           <div className="admission-intro">
 
             <h3
@@ -1522,8 +1539,6 @@ ${message}`;
 
           </div>
 
-          {/* PROCESS TITLE */}
-
           <h3
             style={{
               textAlign: "center",
@@ -1534,8 +1549,6 @@ ${message}`;
           >
             Admission Process
           </h3>
-
-          {/* STEPS */}
 
           <div className="admission-steps">
 
@@ -1592,8 +1605,6 @@ ${message}`;
             ))}
 
           </div>
-
-          {/* ADMISSION NOTE */}
 
           <div
             style={{
@@ -1784,7 +1795,6 @@ ${message}`;
           color: "#1F2937",
         }}
       >
-
         <div className="section-container">
 
           <div className="section-heading">
