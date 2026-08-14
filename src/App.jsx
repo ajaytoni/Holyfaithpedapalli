@@ -34,9 +34,7 @@ Phone: ${phone}
 Message:
 ${message}`;
 
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-      text
-    )}`;
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
 
     window.open(url, "_blank");
   };
@@ -64,9 +62,6 @@ ${message}`;
     ["Contact", "contact"],
   ];
 
-  // =====================================================
-  // CLOSE MOBILE MENU
-  // =====================================================
   const closeMobileMenu = () => {
     setMobileMenuOpen(false);
   };
@@ -101,9 +96,7 @@ ${message}`;
           borderBottom: "1px solid rgba(109, 101, 101, 0.1)",
         }}
       >
-        {/* =================================================
-            LOGO + SCHOOL NAME
-        ================================================= */}
+        {/* LOGO */}
         <div
           style={{
             display: "flex",
@@ -138,9 +131,7 @@ ${message}`;
           </h2>
         </div>
 
-        {/* =================================================
-            DESKTOP NAVIGATION
-        ================================================= */}
+        {/* DESKTOP NAVIGATION */}
         <div
           className="desktop-nav"
           style={{
@@ -165,9 +156,7 @@ ${message}`;
           ))}
         </div>
 
-        {/* =================================================
-            MOBILE MENU BUTTON
-        ================================================= */}
+        {/* MOBILE MENU BUTTON */}
         <button
           className="mobile-menu-button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -185,12 +174,9 @@ ${message}`;
           {mobileMenuOpen ? "✕" : "☰"}
         </button>
 
-        {/* =================================================
-            MOBILE POPUP
-        ================================================= */}
+        {/* MOBILE MENU */}
         {mobileMenuOpen && (
           <>
-            {/* DARK OVERLAY */}
             <div
               onClick={closeMobileMenu}
               style={{
@@ -204,7 +190,6 @@ ${message}`;
               }}
             />
 
-            {/* POPUP MENU */}
             <div
               className="mobile-menu-popup"
               style={{
@@ -268,7 +253,7 @@ ${message}`;
             flexWrap: "wrap",
           }}
         >
-          {/* LEFT */}
+          {/* LEFT CONTENT */}
           <div
             style={{
               flex: "1",
@@ -285,7 +270,9 @@ ${message}`;
                 lineHeight: "1.2",
               }}
             >
-              <span style={{ display: "block" }}>Welcome to</span>
+              <span style={{ display: "block" }}>
+                Welcome to
+              </span>
 
               <span
                 style={{
@@ -316,10 +303,11 @@ ${message}`;
                 maxWidth: "540px",
               }}
             >
-              Holy Faith School in Moghalpura, Peddapalli is a prestigious
-              educational institution committed to excellence in education.
-              We provide students with quality learning, values, confidence,
-              creativity, and holistic development.
+              Holy Faith School in Moghalpura, Peddapalli is a
+              prestigious educational institution committed to
+              excellence in education. We provide students with
+              quality learning, values, confidence, creativity,
+              and holistic development.
             </p>
 
             <a
@@ -333,14 +321,17 @@ ${message}`;
                 textDecoration: "none",
                 fontWeight: "700",
                 fontSize: "16px",
-                boxShadow: "0 5px 15px rgba(47,142,38,0.25)",
+                boxShadow:
+                  "0 5px 15px rgba(47,142,38,0.25)",
               }}
             >
               Enquire Now
             </a>
           </div>
 
-          {/* RIGHT IMAGE */}
+          {/* =================================================
+              RIGHT IMAGE + 3 MOBILE POPUPS
+          ================================================= */}
           <div
             style={{
               flex: "1",
@@ -350,27 +341,95 @@ ${message}`;
             }}
           >
             <div
+              className="home-image-wrapper"
               style={{
+                position: "relative",
                 width: "100%",
                 maxWidth: "520px",
-                height: "360px",
-                backgroundColor: "#FFFFFF",
-                borderRadius: "16px",
-                overflow: "hidden",
-                border: "1px solid #E5E7EB",
-                boxShadow: "0 8px 25px rgba(0,0,0,0.08)",
               }}
             >
-              <img
-                src={classroomImage}
-                alt="Holy Faith School Classroom"
+              {/* MAIN IMAGE */}
+              <div
                 style={{
-                  display: "block",
                   width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
+                  height: "360px",
+                  backgroundColor: "#FFFFFF",
+                  borderRadius: "16px",
+                  overflow: "hidden",
+                  border: "1px solid #E5E7EB",
+                  boxShadow:
+                    "0 8px 25px rgba(0,0,0,0.08)",
                 }}
-              />
+              >
+                <img
+                  src={classroomImage}
+                  alt="Holy Faith School Classroom"
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                  }}
+                />
+              </div>
+
+              {/* =================================================
+                  THREE POPUPS
+              ================================================= */}
+              <div className="home-mobile-popups">
+
+                {/* POPUP 1 */}
+                <div className="home-popup">
+                  <span className="popup-icon">
+                    🏫
+                  </span>
+
+                  <div>
+                    <strong>
+                      Modern Classrooms
+                    </strong>
+
+                    <small>
+                      Smart learning environment
+                    </small>
+                  </div>
+                </div>
+
+                {/* POPUP 2 */}
+                <div className="home-popup">
+                  <span className="popup-icon">
+                    👩‍🏫
+                  </span>
+
+                  <div>
+                    <strong>
+                      Expert Teachers
+                    </strong>
+
+                    <small>
+                      Experienced teachers
+                    </small>
+                  </div>
+                </div>
+
+                {/* POPUP 3 */}
+                <div className="home-popup">
+                  <span className="popup-icon">
+                    ⭐
+                  </span>
+
+                  <div>
+                    <strong>
+                      Quality Education
+                    </strong>
+
+                    <small>
+                      Learning with values
+                    </small>
+                  </div>
+                </div>
+
+              </div>
             </div>
           </div>
         </div>
@@ -425,14 +484,17 @@ ${message}`;
                 margin: 0,
               }}
             >
-              Holy Faith School provides quality education from Nursery to
-              Class 10, combining modern teaching methods with value-based
-              learning. We focus on holistic development, helping students
-              build knowledge, confidence, leadership, and strong character
-              to become responsible citizens of tomorrow. The primary goal is
-              to groom today's young minds into leaders of tomorrow and
-              thereby create a better society. The teaching methodology is
-              rooted in understanding and not just academic scores alone.
+              Holy Faith School provides quality education from
+              Nursery to Class 10, combining modern teaching
+              methods with value-based learning. We focus on
+              holistic development, helping students build
+              knowledge, confidence, leadership, and strong
+              character to become responsible citizens of
+              tomorrow. The primary goal is to groom today's
+              young minds into leaders of tomorrow and thereby
+              create a better society. The teaching methodology
+              is rooted in understanding and not just academic
+              scores alone.
             </p>
           </div>
 
@@ -457,12 +519,14 @@ ${message}`;
                 margin: 0,
               }}
             >
-              Over the years, our school has grown in both excellence and
-              reputation by providing a safe, supportive, and modern learning
-              environment. We have highly skilled and experienced teachers,
-              CCTV surveillance for student safety, spacious playgrounds for
-              sports and activities, and well-developed infrastructure with
-              all essential amenities to support quality education and overall
+              Over the years, our school has grown in both
+              excellence and reputation by providing a safe,
+              supportive, and modern learning environment. We
+              have highly skilled and experienced teachers, CCTV
+              surveillance for student safety, spacious
+              playgrounds for sports and activities, and
+              well-developed infrastructure with all essential
+              amenities to support quality education and overall
               student development.
             </p>
           </div>
@@ -488,10 +552,11 @@ ${message}`;
                 margin: 0,
               }}
             >
-              Since Some Years, Holy Faith School has been rewriting the
-              success stories of many children. We provide quality education,
-              modern teaching methods, interactive learning, and personality
-              development to prepare students for future competitive exams
+              Since Some Years, Holy Faith School has been
+              rewriting the success stories of many children. We
+              provide quality education, modern teaching methods,
+              interactive learning, and personality development
+              to prepare students for future competitive exams
               and successful careers.
             </p>
           </div>
@@ -540,9 +605,9 @@ ${message}`;
             textAlign: "center",
           }}
         >
-          Our programs are designed to provide children with a strong
-          foundation for learning, creativity, confidence, discipline, and
-          overall development.
+          Our programs are designed to provide children with a
+          strong foundation for learning, creativity, confidence,
+          discipline, and overall development.
         </p>
 
         <div
@@ -580,7 +645,8 @@ ${message}`;
                 padding: "30px",
                 borderRadius: "16px",
                 border: "1px solid #87d132",
-                boxShadow: "0 10px 25px rgba(0,0,0,0.20)",
+                boxShadow:
+                  "0 10px 25px rgba(0,0,0,0.20)",
                 minHeight: "240px",
               }}
             >
@@ -631,7 +697,8 @@ ${message}`;
               padding: "30px",
               borderRadius: "16px",
               border: "1px solid #87d132",
-              boxShadow: "0 10px 25px rgba(0,0,0,0.20)",
+              boxShadow:
+                "0 10px 25px rgba(0,0,0,0.20)",
               minHeight: "300px",
             }}
           >
@@ -669,8 +736,8 @@ ${message}`;
                 margin: "0 0 15px",
               }}
             >
-              Strong academic curriculum focusing on concept-based and
-              activity-based learning:
+              Strong academic curriculum focusing on
+              concept-based and activity-based learning:
             </p>
 
             <ul
@@ -699,7 +766,8 @@ ${message}`;
               padding: "30px",
               borderRadius: "16px",
               border: "1px solid #87d132",
-              boxShadow: "0 10px 25px rgba(0,0,0,0.20)",
+              boxShadow:
+                "0 10px 25px rgba(0,0,0,0.20)",
               minHeight: "300px",
             }}
           >
@@ -738,10 +806,10 @@ ${message}`;
                 margin: 0,
               }}
             >
-              Our dedicated handwriting program helps children improve
-              neatness and clarity, develop correct pencil grip, increase
-              writing speed, strengthen fine motor skills, and build
-              confidence in writing.
+              Our dedicated handwriting program helps children
+              improve neatness and clarity, develop correct pencil
+              grip, increase writing speed, strengthen fine motor
+              skills, and build confidence in writing.
             </p>
           </div>
 
@@ -752,7 +820,8 @@ ${message}`;
               padding: "30px",
               borderRadius: "16px",
               border: "1px solid #87d132",
-              boxShadow: "0 10px 25px rgba(0,0,0,0.20)",
+              boxShadow:
+                "0 10px 25px rgba(0,0,0,0.20)",
               minHeight: "300px",
             }}
           >
@@ -791,9 +860,10 @@ ${message}`;
                 margin: 0,
               }}
             >
-              Key benefits of our abacus training include fast calculation
-              skills, improved concentration, sharp memory and focus, logical
-              and analytical thinking, and a strong mathematics foundation.
+              Key benefits of our abacus training include fast
+              calculation skills, improved concentration, sharp
+              memory and focus, logical and analytical thinking,
+              and a strong mathematics foundation.
             </p>
           </div>
         </div>
@@ -851,9 +921,10 @@ ${message}`;
                 margin: "0 auto",
               }}
             >
-              We provide a safe, supportive, and modern learning environment
-              with quality facilities that encourage academic excellence,
-              creativity, sports, and overall personality development.
+              We provide a safe, supportive, and modern
+              learning environment with quality facilities that
+              encourage academic excellence, creativity, sports,
+              and overall personality development.
             </p>
           </div>
 
@@ -904,7 +975,8 @@ ${message}`;
                   padding: "30px",
                   borderRadius: "16px",
                   border: "1px solid #E5E7EB",
-                  boxShadow: "0 8px 25px rgba(0,0,0,0.06)",
+                  boxShadow:
+                    "0 8px 25px rgba(0,0,0,0.06)",
                 }}
               >
                 <div
@@ -965,11 +1037,13 @@ ${message}`;
                 lineHeight: "1.8",
               }}
             >
-              Holy Faith School has grown in excellence and reputation by
-              providing a safe, supportive, and modern learning environment.
-              Our focus is on quality education, modern teaching methods,
-              interactive learning, and personality development to help
-              students build a strong foundation for their future.
+              Holy Faith School has grown in excellence and
+              reputation by providing a safe, supportive, and
+              modern learning environment. Our focus is on
+              quality education, modern teaching methods,
+              interactive learning, and personality development
+              to help students build a strong foundation for
+              their future.
             </p>
           </div>
         </div>
@@ -1055,12 +1129,14 @@ ${message}`;
                 lineHeight: "1.8",
               }}
             >
-              Admission to Holy Faith School follows a structured process that
-              ensures a fair and transparent selection for students.
+              Admission to Holy Faith School follows a structured
+              process that ensures a fair and transparent
+              selection for students.
               <br />
               <br />
-              Parents are requested to follow the admission steps given below
-              and contact the school admissions office for further details.
+              Parents are requested to follow the admission steps
+              given below and contact the school admissions
+              office for further details.
             </p>
           </div>
 
@@ -1098,7 +1174,8 @@ ${message}`;
                   padding: "30px 20px",
                   borderRadius: "16px",
                   textAlign: "center",
-                  boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
+                  boxShadow:
+                    "0 10px 25px rgba(0,0,0,0.2)",
                   border: "2px solid #fb7185",
                   minHeight: "150px",
                 }}
@@ -1152,8 +1229,8 @@ ${message}`;
                 lineHeight: "1.8",
               }}
             >
-              For admission enquiries, fees, eligibility, and required
-              documents, please contact Holy Faith School.
+              For admission enquiries, fees, eligibility, and
+              required documents, please contact Holy Faith School.
             </p>
           </div>
         </div>
@@ -1211,8 +1288,9 @@ ${message}`;
                 lineHeight: "1.8",
               }}
             >
-              A glimpse of our classrooms, celebrations, and learning
-              environment at Holy Faith High School, Peddapalli.
+              A glimpse of our classrooms, celebrations, and
+              learning environment at Holy Faith High School,
+              Peddapalli.
             </p>
           </div>
 
@@ -1248,7 +1326,8 @@ ${message}`;
                   borderRadius: "16px",
                   overflow: "hidden",
                   border: "1px solid #E5E7EB",
-                  boxShadow: "0 8px 25px rgba(0,0,0,0.06)",
+                  boxShadow:
+                    "0 8px 25px rgba(0,0,0,0.06)",
                 }}
               >
                 <div
@@ -1268,11 +1347,7 @@ ${message}`;
                   />
                 </div>
 
-                <div
-                  style={{
-                    padding: "25px",
-                  }}
-                >
+                <div style={{ padding: "25px" }}>
                   <h3
                     style={{
                       fontSize: "21px",
@@ -1315,10 +1390,10 @@ ${message}`;
                 lineHeight: "1.8",
               }}
             >
-              Our gallery reflects the vibrant life of Holy Faith School,
-              including classroom learning, cultural celebrations, creative
-              activities, and memorable moments shared by our students and
-              teachers.
+              Our gallery reflects the vibrant life of Holy Faith
+              School, including classroom learning, cultural
+              celebrations, creative activities, and memorable
+              moments shared by our students and teachers.
             </p>
           </div>
         </div>
@@ -1366,13 +1441,14 @@ ${message}`;
             gap: "35px",
           }}
         >
-          {/* SCHOOL CONTACT DETAILS */}
+          {/* SCHOOL CONTACT */}
           <div
             style={{
               backgroundColor: "#1e293b",
               padding: "40px",
               borderRadius: "20px",
-              boxShadow: "0 15px 35px rgba(0,0,0,0.15)",
+              boxShadow:
+                "0 15px 35px rgba(0,0,0,0.15)",
             }}
           >
             <h3
@@ -1386,7 +1462,9 @@ ${message}`;
             </h3>
 
             <div style={{ marginBottom: "25px" }}>
-              <h4 style={{ color: "white" }}>📍 Address</h4>
+              <h4 style={{ color: "white" }}>
+                📍 Address
+              </h4>
 
               <a
                 href="https://www.google.com/search?q=HOLY+FAITH+SCHOOL%2C+Moghalpura%2C+Peddapalli%2C+Telangana"
@@ -1405,7 +1483,9 @@ ${message}`;
             </div>
 
             <div style={{ marginBottom: "25px" }}>
-              <h4 style={{ color: "white" }}>📞 Phone</h4>
+              <h4 style={{ color: "white" }}>
+                📞 Phone
+              </h4>
 
               <a
                 href="tel:+916304480283"
@@ -1420,7 +1500,9 @@ ${message}`;
             </div>
 
             <div style={{ marginBottom: "25px" }}>
-              <h4 style={{ color: "white" }}>📧 Email</h4>
+              <h4 style={{ color: "white" }}>
+                📧 Email
+              </h4>
 
               <p style={{ color: "#9ca3af" }}>
                 holyfaithschoolpdpl@gmail.com
@@ -1428,7 +1510,9 @@ ${message}`;
             </div>
 
             <div style={{ marginBottom: "25px" }}>
-              <h4 style={{ color: "white" }}>🕘 School Timings</h4>
+              <h4 style={{ color: "white" }}>
+                🕘 School Timings
+              </h4>
 
               <p style={{ color: "#9ca3af" }}>
                 8:00 AM – 5:00 PM
@@ -1436,7 +1520,9 @@ ${message}`;
             </div>
 
             <div>
-              <h4 style={{ color: "white" }}>🎓 Classes</h4>
+              <h4 style={{ color: "white" }}>
+                🎓 Classes
+              </h4>
 
               <p style={{ color: "#9ca3af" }}>
                 Nursery to 10th Class
@@ -1450,7 +1536,8 @@ ${message}`;
               backgroundColor: "#1e293b",
               padding: "40px",
               borderRadius: "20px",
-              boxShadow: "0 15px 35px rgba(0,0,0,0.15)",
+              boxShadow:
+                "0 15px 35px rgba(0,0,0,0.15)",
             }}
           >
             <h3
@@ -1478,7 +1565,9 @@ ${message}`;
               <input
                 type="text"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) =>
+                  setName(e.target.value)
+                }
                 placeholder="Your Name"
                 style={{
                   width: "100%",
@@ -1508,7 +1597,9 @@ ${message}`;
               <input
                 type="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) =>
+                  setEmail(e.target.value)
+                }
                 placeholder="Your Email"
                 style={{
                   width: "100%",
@@ -1538,7 +1629,9 @@ ${message}`;
               <input
                 type="tel"
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) =>
+                  setPhone(e.target.value)
+                }
                 placeholder="Your Phone Number"
                 style={{
                   width: "100%",
@@ -1567,7 +1660,9 @@ ${message}`;
 
               <textarea
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={(e) =>
+                  setMessage(e.target.value)
+                }
                 placeholder="Write your message..."
                 rows={5}
                 style={{
@@ -1677,8 +1772,9 @@ ${message}`;
                 color: "#9ca3af",
               }}
             >
-              Holy Faith High School is committed to nurturing students with
-              quality education, values, innovation, and holistic development.
+              Holy Faith High School is committed to nurturing
+              students with quality education, values, innovation,
+              and holistic development.
             </p>
           </div>
 
@@ -1765,8 +1861,8 @@ ${message}`;
             fontSize: "13px",
           }}
         >
-          © {new Date().getFullYear()} Holy Faith High School. All Rights
-          Reserved. Developed by{" "}
+          © {new Date().getFullYear()} Holy Faith High School.
+          All Rights Reserved. Developed by{" "}
           <span
             style={{
               color: "#3b82f6",
