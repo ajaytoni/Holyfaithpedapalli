@@ -3,7 +3,7 @@ import { useState } from "react";
 // =====================================================
 // IMPORT EXISTING IMAGES
 // =====================================================
-import schoolLogo from "./WhatsApp Image 2026-08-12 at 10.29.20 AM.jpeg";
+import schoolLogo from "./WhatsApp Image 2026-08-25 at 3.56.10 PM.jpeg";
 import classroomImage from "./Image - 1786347378535 (1).jpeg";
 import bathukammaImage from "./h23.avif";
 import krishnashtamiImage from "./ChatGPT Image Aug 14, 2026, 12_01_36 PM.png";
@@ -42,11 +42,11 @@ import photo28 from "./Photo28.jpeg";
 import photo29 from "./Photo29.jpeg";
 import photo30 from "./Photo30.jpeg";
 import photo31 from "./Photo31.jpeg";
-import photo32 from "./Photo32.jpeg";
+
 
 // =====================================================
 // ALL GALLERY PHOTOS
-// 3 EXISTING + 32 NEW = 35 PHOTOS
+// 3 EXISTING + 31 NEW = 34 PHOTOS
 // =====================================================
 const galleryPhotos = [
   classroomImage,
@@ -84,7 +84,6 @@ const galleryPhotos = [
   photo29,
   photo30,
   photo31,
-  photo32,
 ];
 
 function App() {
@@ -1997,7 +1996,7 @@ ${message}`;
         id="contact"
         style={{
           padding: "100px 50px",
-          backgroundColor: "#F7F9F2",
+          backgroundColor: "#ffffff",
           color: "#1F2937",
         }}
       >
