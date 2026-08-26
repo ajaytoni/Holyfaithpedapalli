@@ -145,8 +145,9 @@ ${message}`;
         overflowX: "hidden",
       }}
     >
+
       {/* =====================================================
-          RESPONSIVE CSS
+          RESPONSIVE CSS - EXTRA TIGHT VERSION
       ===================================================== */}
 
       <style>{`
@@ -175,17 +176,17 @@ ${message}`;
 
         .section-heading {
           text-align: center;
-          margin-bottom: 30px;
+          margin-bottom: 18px;
         }
 
         .section-heading h2 {
-          margin: 0 0 10px;
+          margin: 0 0 7px !important;
         }
 
         .section-description {
           max-width: 850px;
           margin: 0 auto;
-          line-height: 1.7;
+          line-height: 1.5;
         }
 
         /* =====================================================
@@ -224,7 +225,7 @@ ${message}`;
           display: grid;
           grid-template-columns: 1fr 1fr;
           align-items: center;
-          gap: 45px;
+          gap: 28px;
         }
 
         .home-left {
@@ -237,14 +238,14 @@ ${message}`;
 
         .home-image-wrapper {
           width: 100%;
-          max-width: 520px;
+          max-width: 500px;
           margin-left: auto;
           margin-right: auto;
         }
 
         .home-main-image {
           width: 100%;
-          height: 340px;
+          height: 310px;
         }
 
         .home-mobile-popups {
@@ -259,7 +260,7 @@ ${message}`;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 40px;
+          gap: 28px;
         }
 
         /* =====================================================
@@ -269,11 +270,21 @@ ${message}`;
         .program-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 20px;
+          gap: 14px;
         }
 
         .program-card {
           min-height: 0 !important;
+          padding: 20px !important;
+        }
+
+        .program-card h3 {
+          margin-top: 0 !important;
+          margin-bottom: 8px !important;
+        }
+
+        .program-card p {
+          line-height: 1.5 !important;
         }
 
         /* =====================================================
@@ -283,32 +294,32 @@ ${message}`;
         .facility-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 20px;
+          gap: 14px;
           width: 100%;
-          margin-top: 30px;
+          margin-top: 18px;
         }
 
         .facility-card {
           background-color: #ffffff;
-          border-radius: 16px;
+          border-radius: 14px;
           border: 1px solid #e5e7eb;
-          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
           overflow: hidden;
           padding: 0;
           transition:
-            transform 0.3s ease,
-            box-shadow 0.3s ease;
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
         }
 
         .facility-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+          transform: translateY(-3px);
+          box-shadow: 0 9px 22px rgba(0, 0, 0, 0.1);
         }
 
         .facility-image {
           display: block;
           width: 100%;
-          height: 200px;
+          height: 180px;
           object-fit: cover;
           object-position: center;
           margin: 0;
@@ -318,20 +329,20 @@ ${message}`;
         }
 
         .facility-content {
-          padding: 20px 24px 24px;
+          padding: 15px 18px 18px;
         }
 
         .facility-content h3 {
-          font-size: 20px;
+          font-size: 18px;
           color: #1f2937;
-          margin: 0 0 10px;
+          margin: 0 0 7px;
           font-weight: 700;
         }
 
         .facility-content p {
           color: #64748b;
-          font-size: 15px;
-          line-height: 1.6;
+          font-size: 14px;
+          line-height: 1.5;
           text-align: left;
           margin: 0;
         }
@@ -342,18 +353,27 @@ ${message}`;
 
         .admission-intro {
           max-width: 900px;
-          margin: 0 auto 35px;
+          margin: 0 auto 20px;
           text-align: center;
         }
 
         .admission-steps {
           display: grid;
           grid-template-columns: repeat(5, minmax(0, 1fr));
-          gap: 15px;
+          gap: 10px;
         }
 
         .admission-step {
           min-height: 0 !important;
+          padding: 15px 10px !important;
+        }
+
+        .admission-step > div {
+          margin-bottom: 8px !important;
+        }
+
+        .admission-step h4 {
+          line-height: 1.35 !important;
         }
 
         /* =====================================================
@@ -363,8 +383,8 @@ ${message}`;
         .school-gallery-grid {
           display: grid;
           grid-template-columns: repeat(4, minmax(0, 1fr));
-          column-gap: 12px;
-          row-gap: 12px;
+          column-gap: 8px;
+          row-gap: 8px;
           width: 100%;
           max-width: 1400px;
           margin: 0 auto;
@@ -382,17 +402,17 @@ ${message}`;
           object-position: center;
           background: transparent;
           border: none;
-          border-radius: 8px;
+          border-radius: 6px;
           cursor: pointer;
-          transition: transform 0.25s ease;
+          transition: transform 0.2s ease;
         }
 
         .school-gallery-photo:hover {
-          transform: scale(1.02);
+          transform: scale(1.015);
         }
 
         /* =====================================================
-           CONTACT DESKTOP SIDE BY SIDE
+           CONTACT
         ===================================================== */
 
         .contact-container {
@@ -400,13 +420,14 @@ ${message}`;
           margin: 0 auto;
           display: grid;
           grid-template-columns: 1fr 1fr;
-          gap: 30px;
+          gap: 18px;
           align-items: stretch;
         }
 
         .contact-card {
           margin-bottom: 0 !important;
           height: 100%;
+          padding: 25px !important;
         }
 
         /* =====================================================
@@ -416,20 +437,148 @@ ${message}`;
         .footer-container {
           display: grid;
           grid-template-columns: 1.2fr 0.8fr 1.2fr;
-          gap: 40px;
+          gap: 25px;
           max-width: 1200px;
           margin: 0 auto;
         }
 
         /* =====================================================
-           MOBILE
+           DESKTOP EXTRA TIGHTNESS
+        ===================================================== */
+
+        @media (min-width: 769px) {
+
+          #home {
+            padding-top: 38px !important;
+            padding-bottom: 38px !important;
+          }
+
+          #about {
+            padding-top: 35px !important;
+            padding-bottom: 35px !important;
+          }
+
+          #programs {
+            padding-top: 35px !important;
+            padding-bottom: 35px !important;
+          }
+
+          #facilities {
+            padding-top: 35px !important;
+            padding-bottom: 35px !important;
+          }
+
+          #admission {
+            padding-top: 35px !important;
+            padding-bottom: 35px !important;
+          }
+
+          #gallery {
+            padding-top: 35px !important;
+            padding-bottom: 35px !important;
+          }
+
+          #contact {
+            padding-top: 40px !important;
+            padding-bottom: 40px !important;
+          }
+
+          .home-title {
+            margin-bottom: 10px !important;
+          }
+
+          .home-description {
+            margin-bottom: 14px !important;
+            line-height: 1.55 !important;
+          }
+
+          .about-content {
+            gap: 25px !important;
+          }
+
+          .about-text {
+            line-height: 1.6 !important;
+          }
+
+          .about-content img {
+            height: 300px !important;
+          }
+
+          .section-heading {
+            margin-bottom: 15px !important;
+          }
+
+          .section-heading p {
+            line-height: 1.5 !important;
+          }
+
+          .facility-grid {
+            margin-top: 15px !important;
+          }
+
+          .facility-image {
+            height: 170px !important;
+          }
+
+          .facility-content {
+            padding: 13px 17px 16px !important;
+          }
+
+          .admission-intro h3 {
+            margin-bottom: 8px !important;
+          }
+
+          .admission-intro p {
+            margin-bottom: 8px !important;
+            line-height: 1.5 !important;
+          }
+
+          .admission-steps {
+            gap: 8px !important;
+          }
+
+          .admission-step {
+            padding: 13px 9px !important;
+          }
+
+          .admission-step > div {
+            width: 46px !important;
+            height: 46px !important;
+            margin-bottom: 7px !important;
+            font-size: 19px !important;
+          }
+
+          #gallery > div:first-child {
+            margin-bottom: 18px !important;
+          }
+
+          #gallery > div:first-child p {
+            line-height: 1.5 !important;
+          }
+
+          .contact-card {
+            padding: 25px !important;
+          }
+
+          footer {
+            padding-top: 35px !important;
+            padding-bottom: 15px !important;
+          }
+
+          .footer-container {
+            gap: 25px !important;
+          }
+        }
+
+        /* =====================================================
+           TABLET
         ===================================================== */
 
         @media (max-width: 1000px) {
 
           .facility-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
+            gap: 14px;
           }
 
           .admission-steps {
@@ -450,7 +599,15 @@ ${message}`;
           .school-gallery-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
           }
+
+          .home-content {
+            gap: 22px;
+          }
         }
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
 
         @media (max-width: 768px) {
 
@@ -532,7 +689,7 @@ ${message}`;
             text-decoration: none !important;
             font-size: 16px !important;
             font-weight: 600 !important;
-            padding: 15px 16px !important;
+            padding: 13px 16px !important;
             border-radius: 10px !important;
           }
 
@@ -558,14 +715,14 @@ ${message}`;
           ===================================================== */
 
           #home {
-            padding: 50px 20px !important;
+            padding: 38px 20px !important;
           }
 
           .home-content {
             display: flex !important;
             flex-direction: column !important;
             align-items: stretch !important;
-            gap: 30px !important;
+            gap: 22px !important;
           }
 
           .home-left {
@@ -574,11 +731,14 @@ ${message}`;
           }
 
           .home-title {
-            font-size: 34px !important;
+            font-size: 32px !important;
+            margin-bottom: 10px !important;
           }
 
           .home-description {
             font-size: 15px !important;
+            line-height: 1.55 !important;
+            margin-bottom: 14px !important;
           }
 
           .home-image-column {
@@ -591,14 +751,14 @@ ${message}`;
           }
 
           .home-main-image {
-            height: 260px !important;
+            height: 240px !important;
           }
 
           .home-mobile-popups {
             display: flex !important;
             flex-direction: column !important;
-            gap: 10px !important;
-            margin-top: 14px !important;
+            gap: 8px !important;
+            margin-top: 10px !important;
           }
 
           /* =====================================================
@@ -616,44 +776,46 @@ ${message}`;
           }
 
           #about {
-            padding-top: 50px !important;
-            padding-bottom: 50px !important;
+            padding-top: 38px !important;
+            padding-bottom: 38px !important;
           }
 
           #programs {
-            padding-top: 50px !important;
-            padding-bottom: 50px !important;
+            padding-top: 38px !important;
+            padding-bottom: 38px !important;
           }
 
           #facilities {
-            padding-top: 50px !important;
-            padding-bottom: 50px !important;
+            padding-top: 38px !important;
+            padding-bottom: 38px !important;
           }
 
           #admission {
-            padding-top: 50px !important;
-            padding-bottom: 50px !important;
+            padding-top: 38px !important;
+            padding-bottom: 38px !important;
           }
 
           #gallery {
-            padding: 45px 12px !important;
+            padding: 35px 12px !important;
           }
 
           #contact {
-            padding-top: 55px !important;
-            padding-bottom: 55px !important;
+            padding-top: 40px !important;
+            padding-bottom: 40px !important;
           }
 
           .section-heading {
-            margin-bottom: 30px;
+            margin-bottom: 20px !important;
           }
 
           .section-heading h2 {
-            font-size: 30px !important;
+            font-size: 29px !important;
+            margin-bottom: 7px !important;
           }
 
           .section-description {
             font-size: 15px !important;
+            line-height: 1.55 !important;
           }
 
           /* =====================================================
@@ -662,15 +824,21 @@ ${message}`;
 
           .about-content {
             flex-direction: column !important;
-            gap: 30px !important;
+            gap: 20px !important;
           }
 
           .about-title {
             font-size: 24px !important;
+            margin-bottom: 10px !important;
           }
 
           .about-text {
             font-size: 15px !important;
+            line-height: 1.6 !important;
+          }
+
+          .about-content img {
+            height: 250px !important;
           }
 
           /* =====================================================
@@ -679,11 +847,21 @@ ${message}`;
 
           .program-grid {
             grid-template-columns: 1fr !important;
-            gap: 18px !important;
+            gap: 12px !important;
           }
 
           .program-card {
             min-height: auto !important;
+            padding: 18px !important;
+          }
+
+          .program-card h3 {
+            font-size: 21px !important;
+          }
+
+          .program-card p {
+            font-size: 14px !important;
+            line-height: 1.55 !important;
           }
 
           /* =====================================================
@@ -692,8 +870,8 @@ ${message}`;
 
           .facility-grid {
             grid-template-columns: 1fr !important;
-            gap: 18px !important;
-            margin-top: 25px !important;
+            gap: 12px !important;
+            margin-top: 18px !important;
           }
 
           .facility-card {
@@ -701,7 +879,11 @@ ${message}`;
           }
 
           .facility-image {
-            height: 220px !important;
+            height: 200px !important;
+          }
+
+          .facility-content {
+            padding: 14px 17px 17px !important;
           }
 
           /* =====================================================
@@ -710,19 +892,19 @@ ${message}`;
 
           .admission-intro {
             width: 100% !important;
-            margin: 0 auto 35px !important;
+            margin: 0 auto 22px !important;
             text-align: left !important;
           }
 
           .admission-intro h3 {
-            font-size: 26px !important;
-            line-height: 1.4 !important;
-            margin-bottom: 15px !important;
+            font-size: 24px !important;
+            line-height: 1.35 !important;
+            margin-bottom: 10px !important;
           }
 
           .admission-intro p {
-            font-size: 16px !important;
-            line-height: 1.7 !important;
+            font-size: 15px !important;
+            line-height: 1.6 !important;
           }
 
           .admission-intro br {
@@ -730,34 +912,34 @@ ${message}`;
           }
 
           #admission > .section-container > h3 {
-            font-size: 27px !important;
-            margin-bottom: 25px !important;
+            font-size: 25px !important;
+            margin-bottom: 18px !important;
           }
 
           .admission-steps {
             display: grid !important;
             grid-template-columns: 1fr !important;
-            gap: 14px !important;
+            gap: 10px !important;
             width: 100% !important;
           }
 
           .admission-step {
-            min-height: 85px !important;
+            min-height: 75px !important;
             width: 100% !important;
             display: flex !important;
             flex-direction: row !important;
             align-items: center !important;
-            gap: 16px !important;
-            padding: 16px !important;
+            gap: 13px !important;
+            padding: 13px !important;
             text-align: left !important;
-            border-radius: 14px !important;
+            border-radius: 12px !important;
           }
 
           .admission-step > div {
-            width: 52px !important;
-            height: 52px !important;
-            min-width: 52px !important;
-            max-width: 52px !important;
+            width: 48px !important;
+            height: 48px !important;
+            min-width: 48px !important;
+            max-width: 48px !important;
             margin: 0 !important;
             flex-shrink: 0 !important;
           }
@@ -767,8 +949,8 @@ ${message}`;
             width: auto !important;
             margin: 0 !important;
             text-align: left !important;
-            font-size: 16px !important;
-            line-height: 1.5 !important;
+            font-size: 15px !important;
+            line-height: 1.4 !important;
           }
 
           #admission .admission-intro + h3 {
@@ -787,13 +969,14 @@ ${message}`;
 
           .school-gallery-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            column-gap: 8px !important;
-            row-gap: 8px !important;
+            column-gap: 6px !important;
+            row-gap: 6px !important;
           }
 
           .school-gallery-photo {
             width: 100% !important;
             height: auto !important;
+            border-radius: 5px !important;
           }
 
           /* =====================================================
@@ -803,13 +986,13 @@ ${message}`;
           .contact-container {
             display: flex !important;
             flex-direction: column !important;
-            gap: 25px !important;
+            gap: 16px !important;
           }
 
           .contact-card {
             width: 100% !important;
             margin-bottom: 0 !important;
-            padding: 25px !important;
+            padding: 22px !important;
           }
 
           /* =====================================================
@@ -817,13 +1000,13 @@ ${message}`;
           ===================================================== */
 
           footer {
-            padding: 45px 20px 20px !important;
+            padding: 35px 20px 15px !important;
           }
 
           .footer-container {
             display: flex !important;
             flex-direction: column !important;
-            gap: 30px !important;
+            gap: 22px !important;
           }
 
           /* =====================================================
@@ -833,6 +1016,7 @@ ${message}`;
           .admission-buttons {
             flex-direction: column !important;
             align-items: stretch !important;
+            gap: 8px !important;
           }
 
           .admission-buttons a {
@@ -841,10 +1025,14 @@ ${message}`;
           }
         }
 
+        /* =====================================================
+           SMALL MOBILE
+        ===================================================== */
+
         @media (max-width: 480px) {
 
           #home {
-            padding: 45px 14px !important;
+            padding: 34px 14px !important;
           }
 
           #about,
@@ -855,11 +1043,11 @@ ${message}`;
           }
 
           #facilities {
-            padding: 45px 12px !important;
+            padding: 34px 12px !important;
           }
 
           #gallery {
-            padding: 40px 8px !important;
+            padding: 32px 8px !important;
           }
 
           #contact {
@@ -868,32 +1056,32 @@ ${message}`;
           }
 
           .facility-grid {
-            gap: 16px !important;
+            gap: 10px !important;
           }
 
           .facility-image {
-            height: 210px !important;
+            height: 195px !important;
           }
 
           .admission-step {
-            gap: 14px !important;
-            padding: 15px !important;
+            gap: 12px !important;
+            padding: 13px !important;
           }
 
           .admission-step > div {
-            width: 50px !important;
-            height: 50px !important;
-            min-width: 50px !important;
-            max-width: 50px !important;
-            font-size: 21px !important;
+            width: 48px !important;
+            height: 48px !important;
+            min-width: 48px !important;
+            max-width: 48px !important;
+            font-size: 20px !important;
           }
 
           .admission-step h4 {
-            font-size: 15px !important;
+            font-size: 14px !important;
           }
 
           .contact-card {
-            padding: 22px !important;
+            padding: 20px !important;
           }
         }
 
@@ -914,6 +1102,7 @@ ${message}`;
         }
 
         @media (max-width: 768px) {
+
           .lightbox-image {
             max-width: 94vw !important;
             max-height: 78vh !important;
@@ -953,6 +1142,7 @@ ${message}`;
           borderBottom: "1px solid rgba(109, 101, 101, 0.1)",
         }}
       >
+
         {/* LOGO */}
 
         <div
@@ -962,6 +1152,7 @@ ${message}`;
             gap: "12px",
           }}
         >
+
           <img
             className="desktop-logo-image"
             src={schoolLogo}
@@ -995,6 +1186,7 @@ ${message}`;
           >
             Holy Faith School
           </h2>
+
         </div>
 
         {/* DESKTOP NAV */}
@@ -1006,6 +1198,7 @@ ${message}`;
             alignItems: "center",
           }}
         >
+
           {navItems.map(([item, target]) => (
             <a
               key={item}
@@ -1020,6 +1213,7 @@ ${message}`;
               {item}
             </a>
           ))}
+
         </div>
 
         {/* MOBILE BUTTON */}
@@ -1055,6 +1249,7 @@ ${message}`;
 
         {mobileMenuOpen && (
           <div className="mobile-menu-popup">
+
             {navItems.map(([item, target]) => (
               <a
                 key={item}
@@ -1069,8 +1264,10 @@ ${message}`;
                 </span>
               </a>
             ))}
+
           </div>
         )}
+
       </nav>
 
       {/* =====================================================
@@ -1085,6 +1282,7 @@ ${message}`;
           color: "#1F2937",
         }}
       >
+
         <div className="section-container">
 
           <div className="home-content">
@@ -1101,6 +1299,7 @@ ${message}`;
                   lineHeight: "1.2",
                 }}
               >
+
                 <span style={{ display: "block" }}>
                   Welcome to
                 </span>
@@ -1113,6 +1312,7 @@ ${message}`;
                 >
                   Holy Faith School
                 </span>
+
               </h1>
 
               <div
@@ -1121,7 +1321,7 @@ ${message}`;
                   height: "4px",
                   backgroundColor: "#87D132",
                   borderRadius: "10px",
-                  marginBottom: "20px",
+                  marginBottom: "15px",
                 }}
               />
 
@@ -1148,8 +1348,8 @@ ${message}`;
                   display: "flex",
                   flexWrap: "wrap",
                   alignItems: "center",
-                  gap: "12px",
-                  marginTop: "8px",
+                  gap: "10px",
+                  marginTop: "5px",
                 }}
               >
 
@@ -1161,7 +1361,7 @@ ${message}`;
                     justifyContent: "center",
                     backgroundColor: "#DC2626",
                     color: "#FFFFFF",
-                    padding: "13px 20px",
+                    padding: "12px 20px",
                     borderRadius: "8px",
                     textDecoration: "none",
                     fontSize: "16px",
@@ -1182,7 +1382,7 @@ ${message}`;
                     justifyContent: "center",
                     backgroundColor: "#2F8E26",
                     color: "#FFFFFF",
-                    padding: "13px 20px",
+                    padding: "12px 20px",
                     borderRadius: "8px",
                     textDecoration: "none",
                     fontSize: "16px",
@@ -1196,6 +1396,7 @@ ${message}`;
                 </a>
 
               </div>
+
             </div>
 
             {/* HOME IMAGE */}
@@ -1215,6 +1416,7 @@ ${message}`;
                       "0 8px 25px rgba(0,0,0,0.08)",
                   }}
                 >
+
                   <img
                     src={photo13}
                     alt="Holy Faith School"
@@ -1229,6 +1431,7 @@ ${message}`;
                       cursor: "pointer",
                     }}
                   />
+
                 </div>
 
                 {/* MOBILE POPUPS */}
@@ -1247,6 +1450,7 @@ ${message}`;
                       color: "white",
                     }}
                   >
+
                     <img
                       src={schoolLogo}
                       alt="School Logo"
@@ -1262,6 +1466,7 @@ ${message}`;
                     />
 
                     <div>
+
                       <strong
                         style={{
                           display: "block",
@@ -1279,7 +1484,9 @@ ${message}`;
                       >
                         Smart learning environment
                       </small>
+
                     </div>
+
                   </div>
 
                   <div
@@ -1294,11 +1501,13 @@ ${message}`;
                       color: "white",
                     }}
                   >
+
                     <span style={{ fontSize: "24px" }}>
                       👩‍🏫
                     </span>
 
                     <div>
+
                       <strong
                         style={{
                           display: "block",
@@ -1316,7 +1525,9 @@ ${message}`;
                       >
                         Experienced teachers
                       </small>
+
                     </div>
+
                   </div>
 
                   <div
@@ -1331,11 +1542,13 @@ ${message}`;
                       color: "white",
                     }}
                   >
+
                     <span style={{ fontSize: "24px" }}>
                       ⭐
                     </span>
 
                     <div>
+
                       <strong
                         style={{
                           display: "block",
@@ -1353,15 +1566,21 @@ ${message}`;
                       >
                         Learning with values
                       </small>
+
                     </div>
+
                   </div>
 
                 </div>
+
               </div>
+
             </div>
 
           </div>
+
         </div>
+
       </section>
 
       {/* =====================================================
@@ -1376,6 +1595,7 @@ ${message}`;
           color: "#111827",
         }}
       >
+
         <div
           className="section-container"
           style={{
@@ -1390,7 +1610,7 @@ ${message}`;
                 fontSize: "36px",
                 fontWeight: "700",
                 color: "#111827",
-                margin: "0 0 30px",
+                margin: "0 0 20px",
                 textAlign: "center",
               }}
             >
@@ -1414,7 +1634,7 @@ ${message}`;
                   fontSize: "30px",
                   fontWeight: "800",
                   color: "#2f8e26",
-                  margin: "0 0 15px",
+                  margin: "0 0 12px",
                 }}
               >
                 Premier Learning!
@@ -1475,6 +1695,7 @@ ${message}`;
           </div>
 
         </div>
+
       </section>
 
       {/* =====================================================
@@ -1488,6 +1709,7 @@ ${message}`;
           backgroundColor: "#F7F9F2",
         }}
       >
+
         <div className="section-container">
 
           <div className="section-heading">
@@ -1497,6 +1719,7 @@ ${message}`;
                 fontSize: "36px",
                 fontWeight: "700",
                 color: "#2F8E26",
+                margin: "0 0 8px",
               }}
             >
               Programs
@@ -1507,7 +1730,7 @@ ${message}`;
                 width: "60px",
                 height: "4px",
                 backgroundColor: "#2f8e26",
-                margin: "0 auto 20px",
+                margin: "0 auto 15px",
               }}
             />
 
@@ -1548,7 +1771,7 @@ ${message}`;
                   borderRadius: "20px",
                   fontSize: "12px",
                   fontWeight: "700",
-                  marginBottom: "14px",
+                  marginBottom: "12px",
                 }}
               >
                 Nursery
@@ -1558,7 +1781,7 @@ ${message}`;
                 style={{
                   fontSize: "23px",
                   fontWeight: "700",
-                  margin: "0 0 12px",
+                  margin: "0 0 10px",
                   color: "#ffffff",
                 }}
               >
@@ -1601,7 +1824,7 @@ ${message}`;
                   borderRadius: "20px",
                   fontSize: "12px",
                   fontWeight: "700",
-                  marginBottom: "14px",
+                  marginBottom: "12px",
                 }}
               >
                 LKG
@@ -1611,7 +1834,7 @@ ${message}`;
                 style={{
                   fontSize: "23px",
                   fontWeight: "700",
-                  margin: "0 0 12px",
+                  margin: "0 0 10px",
                   color: "#ffffff",
                 }}
               >
@@ -1654,7 +1877,7 @@ ${message}`;
                   borderRadius: "20px",
                   fontSize: "12px",
                   fontWeight: "700",
-                  marginBottom: "14px",
+                  marginBottom: "12px",
                 }}
               >
                 UKG
@@ -1664,7 +1887,7 @@ ${message}`;
                 style={{
                   fontSize: "23px",
                   fontWeight: "700",
-                  margin: "0 0 12px",
+                  margin: "0 0 10px",
                   color: "#ffffff",
                 }}
               >
@@ -1707,7 +1930,7 @@ ${message}`;
                   borderRadius: "20px",
                   fontSize: "12px",
                   fontWeight: "700",
-                  marginBottom: "14px",
+                  marginBottom: "12px",
                 }}
               >
                 Academic Curriculum
@@ -1717,7 +1940,7 @@ ${message}`;
                 style={{
                   fontSize: "23px",
                   color: "#ffffff",
-                  margin: "0 0 12px",
+                  margin: "0 0 10px",
                 }}
               >
                 Classes (1st to 10th)
@@ -1726,8 +1949,8 @@ ${message}`;
               <p
                 style={{
                   color: "#f3f4f6",
-                  lineHeight: "1.7",
-                  margin: "0 0 8px",
+                  lineHeight: "1.6",
+                  margin: "0 0 7px",
                 }}
               >
                 Strong academic curriculum focusing on
@@ -1740,7 +1963,7 @@ ${message}`;
                   padding: 0,
                   margin: 0,
                   color: "#f3f4f6",
-                  lineHeight: "1.8",
+                  lineHeight: "1.7",
                 }}
               >
                 <li>✓ English</li>
@@ -1774,7 +1997,7 @@ ${message}`;
                   borderRadius: "20px",
                   fontSize: "12px",
                   fontWeight: "700",
-                  marginBottom: "14px",
+                  marginBottom: "12px",
                 }}
               >
                 Special Program
@@ -1784,7 +2007,7 @@ ${message}`;
                 style={{
                   fontSize: "23px",
                   color: "#ffffff",
-                  margin: "0 0 12px",
+                  margin: "0 0 10px",
                 }}
               >
                 ✍️ Handwriting Improvement Program
@@ -1793,7 +2016,7 @@ ${message}`;
               <p
                 style={{
                   color: "#f3f4f6",
-                  lineHeight: "1.7",
+                  lineHeight: "1.6",
                   textAlign: "left",
                   margin: 0,
                 }}
@@ -1827,7 +2050,7 @@ ${message}`;
                   borderRadius: "20px",
                   fontSize: "12px",
                   fontWeight: "700",
-                  marginBottom: "14px",
+                  marginBottom: "12px",
                 }}
               >
                 Special Program
@@ -1837,7 +2060,7 @@ ${message}`;
                 style={{
                   fontSize: "23px",
                   color: "#ffffff",
-                  margin: "0 0 12px",
+                  margin: "0 0 10px",
                 }}
               >
                 🧮 Abacus & Mental Math Program
@@ -1846,7 +2069,7 @@ ${message}`;
               <p
                 style={{
                   color: "#f3f4f6",
-                  lineHeight: "1.7",
+                  lineHeight: "1.6",
                   textAlign: "left",
                   margin: 0,
                 }}
@@ -1860,7 +2083,9 @@ ${message}`;
             </div>
 
           </div>
+
         </div>
+
       </section>
 
       {/* =====================================================
@@ -1875,6 +2100,7 @@ ${message}`;
           color: "#1F2937",
         }}
       >
+
         <div className="section-container">
 
           <div className="section-heading">
@@ -1883,7 +2109,7 @@ ${message}`;
               style={{
                 fontSize: "36px",
                 color: "#2F8E26",
-                margin: "0 0 10px",
+                margin: "0 0 8px",
                 fontWeight: "700",
               }}
             >
@@ -1895,7 +2121,7 @@ ${message}`;
                 width: "40px",
                 height: "4px",
                 backgroundColor: "#87D132",
-                margin: "0 auto 20px",
+                margin: "0 auto 15px",
                 borderRadius: "10px",
               }}
             />
@@ -2102,10 +2328,10 @@ ${message}`;
 
           <div
             style={{
-              marginTop: "30px",
+              marginTop: "20px",
               backgroundColor: "#EAF6E5",
-              padding: "25px 30px",
-              borderRadius: "16px",
+              padding: "20px 25px",
+              borderRadius: "14px",
               borderLeft: "5px solid #2F8E26",
             }}
           >
@@ -2113,7 +2339,7 @@ ${message}`;
             <p
               style={{
                 color: "#374151",
-                lineHeight: "1.7",
+                lineHeight: "1.6",
                 margin: 0,
                 textAlign: "left",
               }}
@@ -2130,6 +2356,7 @@ ${message}`;
           </div>
 
         </div>
+
       </section>
 
       {/* =====================================================
@@ -2144,6 +2371,7 @@ ${message}`;
           color: "#1F2937",
         }}
       >
+
         <div className="section-container">
 
           {/* HEADING */}
@@ -2154,7 +2382,7 @@ ${message}`;
               style={{
                 fontSize: "38px",
                 color: "#2F8E26",
-                margin: "0 0 10px",
+                margin: "0 0 8px",
                 fontWeight: "700",
               }}
             >
@@ -2181,7 +2409,7 @@ ${message}`;
               style={{
                 fontSize: "30px",
                 color: "#080707c6",
-                margin: "0 0 15px",
+                margin: "0 0 12px",
               }}
             >
               Begin Your Child’s Bright Future With Us
@@ -2191,8 +2419,8 @@ ${message}`;
               style={{
                 fontSize: "18px",
                 color: "#374151",
-                lineHeight: "1.7",
-                margin: "0 0 15px",
+                lineHeight: "1.6",
+                margin: "0 0 10px",
               }}
             >
               Nursery to 10th Class - Join Us for Excellence,
@@ -2204,7 +2432,7 @@ ${message}`;
               style={{
                 color: "#374151",
                 fontSize: "16px",
-                lineHeight: "1.7",
+                lineHeight: "1.6",
                 margin: 0,
               }}
             >
@@ -2222,7 +2450,7 @@ ${message}`;
               textAlign: "center",
               fontSize: "28px",
               color: "#080707c6",
-              margin: "0 0 25px",
+              margin: "0 0 20px",
             }}
           >
             Admission Process
@@ -2259,7 +2487,7 @@ ${message}`;
                     width: "52px",
                     height: "52px",
                     flexShrink: 0,
-                    margin: "0 auto 14px",
+                    margin: "0 auto 10px",
                     borderRadius: "50%",
                     backgroundColor: "#b04664",
                     color: "white",
@@ -2276,7 +2504,7 @@ ${message}`;
                 <h4
                   style={{
                     fontSize: "16px",
-                    lineHeight: "1.45",
+                    lineHeight: "1.4",
                     margin: 0,
                     color: "#1f2937",
                     fontWeight: "700",
@@ -2295,8 +2523,8 @@ ${message}`;
 
           <div
             style={{
-              marginTop: "30px",
-              padding: "22px 25px",
+              marginTop: "20px",
+              padding: "18px 22px",
               backgroundColor: "#EAF6E5",
               borderRadius: "12px",
               textAlign: "left",
@@ -2307,7 +2535,7 @@ ${message}`;
             <p
               style={{
                 color: "#374151",
-                lineHeight: "1.7",
+                lineHeight: "1.6",
                 margin: 0,
                 fontSize: "16px",
               }}
@@ -2321,7 +2549,7 @@ ${message}`;
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
-                marginTop: "15px",
+                marginTop: "12px",
               }}
             >
 
@@ -2333,7 +2561,7 @@ ${message}`;
                   justifyContent: "center",
                   backgroundColor: "#2F8E26",
                   color: "#FFFFFF",
-                  padding: "12px 24px",
+                  padding: "11px 22px",
                   borderRadius: "8px",
                   textDecoration: "none",
                   fontWeight: "700",
@@ -2350,6 +2578,7 @@ ${message}`;
           </div>
 
         </div>
+
       </section>
 
       {/* =====================================================
@@ -2360,7 +2589,7 @@ ${message}`;
         id="gallery"
         style={{
           padding: "50px 20px",
-          backgroundColor: "#F7F9F2",
+          backgroundColor: "#e4f0c5",
           color: "#1F2937",
           margin: 0,
         }}
@@ -2369,7 +2598,7 @@ ${message}`;
         <div
           style={{
             textAlign: "center",
-            marginBottom: "30px",
+            marginBottom: "20px",
           }}
         >
 
@@ -2378,7 +2607,7 @@ ${message}`;
               fontSize: "38px",
               fontWeight: "700",
               color: "#2F8E26",
-              margin: "0 0 10px",
+              margin: "0 0 8px",
             }}
           >
             Gallery
@@ -2389,7 +2618,7 @@ ${message}`;
               width: "60px",
               height: "4px",
               backgroundColor: "#87D132",
-              margin: "0 auto 18px",
+              margin: "0 auto 14px",
               borderRadius: "10px",
             }}
           />
@@ -2400,7 +2629,7 @@ ${message}`;
               margin: "0 auto",
               color: "#64748B",
               fontSize: "17px",
-              lineHeight: "1.7",
+              lineHeight: "1.6",
             }}
           >
             A glimpse of our classrooms, celebrations,
@@ -2413,6 +2642,7 @@ ${message}`;
         <div className="school-gallery-grid">
 
           {galleryPhotos.map((photo, index) => (
+
             <img
               key={index}
               src={photo}
@@ -2423,6 +2653,7 @@ ${message}`;
               }
               className="school-gallery-photo"
             />
+
           ))}
 
         </div>
@@ -2441,6 +2672,7 @@ ${message}`;
           color: "#1F2937",
         }}
       >
+
         <div className="section-container">
 
           <div className="section-heading">
@@ -2449,7 +2681,7 @@ ${message}`;
               style={{
                 fontSize: "36px",
                 color: "#2F8E26",
-                margin: "0 0 10px",
+                margin: "0 0 8px",
               }}
             >
               Contact Us
@@ -2681,268 +2913,244 @@ ${message}`;
             </div>
 
           </div>
+
         </div>
+
       </section>
 
-      {/* =====================================================
-          FOOTER
-      ===================================================== */}
+   {/* =====================================================
+    FOOTER - COMPACT / TIGHT
+===================================================== */}
 
-      <footer
+<footer
+  style={{
+    backgroundColor: "#080b12",
+    color: "white",
+    padding: "28px 35px 12px",
+  }}
+>
+  <div
+    className="footer-container"
+    style={{
+      display: "grid",
+      gridTemplateColumns: "1.2fr 0.7fr 1.2fr",
+      gap: "25px",
+      maxWidth: "1100px",
+      margin: "0 auto",
+      alignItems: "start",
+    }}
+  >
+
+    {/* =====================================================
+        BRAND
+    ===================================================== */}
+
+    <div>
+
+      <div
         style={{
-          backgroundColor: "#080b12",
-          color: "white",
-          padding: "50px 50px 20px",
+          display: "flex",
+          alignItems: "center",
+          gap: "10px",
         }}
       >
 
-        <div className="footer-container">
-
-          {/* BRAND */}
-
-          <div>
-
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "12px",
-              }}
-            >
-
-              <img
-                src={schoolLogo}
-                alt="Holy Faith School Logo"
-                style={{
-                  width: "50px",
-                  height: "50px",
-                  objectFit: "contain",
-                  backgroundColor: "white",
-                  borderRadius: "6px",
-                }}
-              />
-
-              <h3
-                style={{
-                  color: "white",
-                  fontSize: "22px",
-                  margin: 0,
-                }}
-              >
-                Holy Faith High School
-              </h3>
-
-            </div>
-
-            <h4
-              style={{
-                color: "#25D366",
-                fontSize: "12px",
-                textTransform: "uppercase",
-                marginTop: "20px",
-              }}
-            >
-              About Us
-            </h4>
-
-            <p
-              style={{
-                fontSize: "14px",
-                lineHeight: "1.6",
-                color: "#9ca3af",
-              }}
-            >
-              Holy Faith High School is committed to nurturing
-              students with quality education, values, innovation,
-              and holistic development.
-            </p>
-
-          </div>
-
-          {/* QUICK LINKS */}
-
-          <div>
-
-            <h4
-              style={{
-                color: "white",
-                fontSize: "16px",
-                textTransform: "uppercase",
-              }}
-            >
-              Quick Links
-            </h4>
-
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "8px",
-              }}
-            >
-
-              {footerLinks.map(([link, targetId]) => (
-
-                <a
-                  key={link}
-                  href={`#${targetId}`}
-                  style={{
-                    color: "#9ca3af",
-                    textDecoration: "none",
-                    fontSize: "14px",
-                  }}
-                >
-                  {link}
-                </a>
-
-              ))}
-
-            </div>
-
-          </div>
-
-          {/* GOOGLE MAP */}
-
-          <div>
-
-            <h4
-              style={{
-                color: "white",
-                fontSize: "16px",
-                textTransform: "uppercase",
-              }}
-            >
-              Google Map
-            </h4>
-
-            <div
-              style={{
-                width: "100%",
-                height: "180px",
-                borderRadius: "8px",
-                overflow: "hidden",
-                border: "1px solid #2d3748",
-              }}
-            >
-
-              <iframe
-                title="Holy Faith School Location Map"
-                src="https://www.google.com/maps?q=Holy%20Faith%20School%20Moghalpura%20Peddapalli&output=embed"
-                width="100%"
-                height="100%"
-                style={{
-                  border: 0,
-                }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* COPYRIGHT */}
-
-        <div
+        <img
+          src={schoolLogo}
+          alt="Holy Faith School Logo"
           style={{
-            marginTop: "35px",
-            paddingTop: "18px",
-            borderTop: "1px solid #1f2937",
-            textAlign: "center",
-            color: "#6b7280",
-            fontSize: "13px",
+            width: "42px",
+            height: "42px",
+            objectFit: "contain",
+            backgroundColor: "white",
+            borderRadius: "6px",
+            padding: "2px",
+          }}
+        />
+
+        <h3
+          style={{
+            color: "white",
+            fontSize: "19px",
+            margin: 0,
+            lineHeight: "1.2",
+            fontWeight: "700",
           }}
         >
+          Holy Faith High School
+        </h3>
 
-          © {new Date().getFullYear()} Holy Faith High School.
-          All Rights Reserved. Developed by{" "}
+      </div>
+
+      <h4
+        style={{
+          color: "#25D366",
+          fontSize: "11px",
+          textTransform: "uppercase",
+          margin: "12px 0 6px",
+          fontWeight: "700",
+        }}
+      >
+        About Us
+      </h4>
+
+      <p
+        style={{
+          fontSize: "13px",
+          lineHeight: "1.45",
+          color: "#9ca3af",
+          margin: 0,
+          maxWidth: "370px",
+        }}
+      >
+        Holy Faith High School is committed to nurturing
+        students with quality education, values, innovation,
+        and holistic development.
+      </p>
+
+    </div>
+
+
+    {/* =====================================================
+        QUICK LINKS
+    ===================================================== */}
+
+    <div>
+
+      <h4
+        style={{
+          color: "white",
+          fontSize: "14px",
+          textTransform: "uppercase",
+          margin: "2px 0 10px",
+          fontWeight: "700",
+        }}
+      >
+        Quick Links
+      </h4>
+
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "5px",
+        }}
+      >
+
+        {footerLinks.map(([link, targetId]) => (
 
           <a
-            href="https://www.astroideasoftway.com/"
-            target="_blank"
-            rel="noopener noreferrer"
+            key={link}
+            href={`#${targetId}`}
             style={{
-              color: "#3b82f6",
-              fontWeight: "700",
+              color: "#9ca3af",
               textDecoration: "none",
-              cursor: "pointer",
+              fontSize: "13px",
+              lineHeight: "1.3",
+              transition: "color 0.2s ease",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.color = "#25D366";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.color = "#9ca3af";
             }}
           >
-            AstroIdea Softway LLP
+            {link}
           </a>
 
-        </div>
+        ))}
 
-      </footer>
+      </div>
 
-      {/* =====================================================
-          IMAGE VIEWER / LIGHTBOX
-      ===================================================== */}
+    </div>
 
-      {selectedImage && (
 
-        <div
-          onClick={() => setSelectedImage(null)}
+    {/* =====================================================
+        GOOGLE MAP
+    ===================================================== */}
+
+    <div>
+
+      <h4
+        style={{
+          color: "white",
+          fontSize: "14px",
+          textTransform: "uppercase",
+          margin: "2px 0 10px",
+          fontWeight: "700",
+        }}
+      >
+        Google Map
+      </h4>
+
+      <div
+        style={{
+          width: "100%",
+          height: "145px",
+          borderRadius: "7px",
+          overflow: "hidden",
+          border: "1px solid #2d3748",
+        }}
+      >
+
+        <iframe
+          title="Holy Faith School Location Map"
+          src="https://www.google.com/maps?q=Holy%20Faith%20School%20Moghalpura%20Peddapalli&output=embed"
+          width="100%"
+          height="100%"
           style={{
-            position: "fixed",
-            inset: 0,
-            width: "100vw",
-            height: "100vh",
-            backgroundColor: "rgba(0, 0, 0, 0.88)",
-            zIndex: 99999,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "30px",
-            cursor: "zoom-out",
+            border: 0,
+            display: "block",
           }}
-        >
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
 
-          {/* CLOSE BUTTON */}
+      </div>
 
-          <button
-            onClick={() =>
-              setSelectedImage(null)
-            }
-            aria-label="Close image viewer"
-            style={{
-              position: "absolute",
-              top: "18px",
-              right: "22px",
-              width: "45px",
-              height: "45px",
-              borderRadius: "50%",
-              border: "none",
-              backgroundColor:
-                "rgba(255,255,255,0.20)",
-              color: "#ffffff",
-              fontSize: "28px",
-              lineHeight: "1",
-              cursor: "pointer",
-              zIndex: 100000,
-            }}
-          >
-            ×
-          </button>
+    </div>
 
-          {/* SELECTED IMAGE */}
+  </div>
 
-          <img
-            src={selectedImage}
-            alt="Holy Faith School"
-            onClick={(e) =>
-              e.stopPropagation()
-            }
-            className="lightbox-image"
-          />
 
-        </div>
+  {/* =====================================================
+      COPYRIGHT
+  ===================================================== */}
 
-      )}
+  <div
+    style={{
+      marginTop: "18px",
+      paddingTop: "10px",
+      borderTop: "1px solid #1f2937",
+      textAlign: "center",
+      color: "#6b7280",
+      fontSize: "12px",
+      lineHeight: "1.4",
+    }}
+  >
 
+    © {new Date().getFullYear()} Holy Faith High School.
+    All Rights Reserved. Developed by{" "}
+
+    <a
+      href="https://www.astroideasoftway.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{
+        color: "#3b82f6",
+        fontWeight: "700",
+        textDecoration: "none",
+        cursor: "pointer",
+      }}
+    >
+      AstroIdea Softway LLP
+    </a>
+
+  </div>
+
+</footer>
     </div>
   );
 }
