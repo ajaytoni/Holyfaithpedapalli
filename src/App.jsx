@@ -1859,195 +1859,430 @@ ${message}`;
 
         </div>
       </section>
+{/* =====================================================
+    ADMISSION
+===================================================== */}
 
-      {/* =====================================================
-          ADMISSION
-      ===================================================== */}
+<section
+  id="admission"
+  style={{
+    padding: "90px 50px",
+    backgroundColor: "#F7F9F2",
+    color: "#1F2937",
+  }}
+>
+  <div className="section-container">
 
-      <section
-        id="admission"
+    {/* =================================================
+        ADMISSION HEADING
+    ================================================= */}
+
+    <div className="section-heading">
+
+      <h2
         style={{
-          padding: "90px 50px",
-          backgroundColor: "#F7F9F2",
-          color: "#1F2937",
+          fontSize: "38px",
+          color: "#2F8E26",
+          margin: "0 0 15px",
+          fontWeight: "700",
         }}
       >
-        <div className="section-container">
+        Admission
+      </h2>
 
-          <div className="section-heading">
+      <div
+        style={{
+          width: "60px",
+          height: "4px",
+          backgroundColor: "#fb7185",
+          margin: "0 auto",
+          borderRadius: "10px",
+        }}
+      />
 
-            <h2
-              style={{
-                fontSize: "38px",
-                color: "#2F8E26",
-              }}
-            >
-              Admission
-            </h2>
+    </div>
 
-            <div
-              style={{
-                width: "60px",
-                height: "4px",
-                backgroundColor: "#fb7185",
-                margin: "0 auto",
-              }}
-            />
 
-          </div>
+    {/* =================================================
+        ADMISSION INTRO
+    ================================================= */}
 
-          <div className="admission-intro">
+    <div className="admission-intro">
 
-            <h3
-              style={{
-                fontSize: "32px",
-                color: "#080707c6",
-                margin: "0 0 20px",
-              }}
-            >
-              Begin Your Child’s Bright Future With Us
-            </h3>
+      <h3
+        style={{
+          fontSize: "32px",
+          color: "#080707c6",
+          margin: "0 0 20px",
+        }}
+      >
+        Begin Your Child’s Bright Future With Us
+      </h3>
 
-            <p
-              style={{
-                fontSize: "19px",
-                color: "#374151",
-                lineHeight: "1.8",
-                margin: "0 0 20px",
-              }}
-            >
-              Nursery to 10th Class - Join Us for Excellence,
-              <br />
-              Quality & Empowerment.
-            </p>
+      <p
+        style={{
+          fontSize: "19px",
+          color: "#374151",
+          lineHeight: "1.8",
+          margin: "0 0 20px",
+        }}
+      >
+        Nursery to 10th Class - Join Us for Excellence,
+        <br />
+        Quality & Empowerment.
+      </p>
 
-            <p
-              style={{
-                color: "#374151",
-                fontSize: "17px",
-                lineHeight: "1.8",
-                margin: 0,
-              }}
-            >
-              Admission to Holy Faith School follows a structured
-              process that ensures a fair and transparent
-              selection for students.
-            </p>
+      <p
+        style={{
+          color: "#374151",
+          fontSize: "17px",
+          lineHeight: "1.8",
+          margin: 0,
+        }}
+      >
+        Admission to Holy Faith School follows a structured
+        process that ensures a fair and transparent
+        selection for students.
+      </p>
 
-          </div>
+    </div>
 
-          <h3
-            style={{
-              textAlign: "center",
-              fontSize: "30px",
-              color: "#080707c6",
-              margin: "0 0 35px",
-            }}
-          >
-            Admission Process
-          </h3>
 
-          <div className="admission-steps">
+    {/* =================================================
+        ADMISSION PROCESS TITLE
+    ================================================= */}
 
-            {[
-              "Visit the school campus",
-              "Collect & fill admission form",
-              "Interaction with teachers",
-              "Submit required documents",
-              "Confirm admission",
-            ].map((step, index) => (
+    <h3
+      style={{
+        textAlign: "center",
+        fontSize: "30px",
+        color: "#080707c6",
+        margin: "0 0 35px",
+      }}
+    >
+      Admission Process
+    </h3>
 
-              <div
-                className="admission-step"
-                key={step}
-                style={{
-                  backgroundColor: "#ffffff",
-                  color: "#1f2937",
-                  padding: "25px 18px",
-                  borderRadius: "16px",
-                  textAlign: "center",
-                  border: "2px solid #fb7185",
-                }}
-              >
 
-                <div
-                  style={{
-                    width: "55px",
-                    height: "55px",
-                    flexShrink: 0,
-                    margin: "0 auto 18px",
-                    borderRadius: "50%",
-                    backgroundColor: "#b04664",
-                    color: "white",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "24px",
-                    fontWeight: "800",
-                  }}
-                >
-                  {index + 1}
-                </div>
+    {/* =================================================
+        ADMISSION STEPS
+    ================================================= */}
 
-                <h4
-                  style={{
-                    fontSize: "17px",
-                    lineHeight: "1.5",
-                    margin: 0,
-                  }}
-                >
-                  {step}
-                </h4>
+    <div className="admission-steps">
 
-              </div>
+      {[
+        "Visit the school campus",
+        "Collect & fill admission form",
+        "Interaction with teachers",
+        "Submit required documents",
+        "Confirm admission",
+      ].map((step, index) => (
 
-            ))}
+        <div
+          className="admission-step"
+          key={step}
+          style={{
+            backgroundColor: "#ffffff",
+            color: "#1f2937",
+            padding: "25px 18px",
+            borderRadius: "16px",
+            textAlign: "center",
+            border: "2px solid #fb7185",
+            boxShadow: "0 5px 18px rgba(0,0,0,0.05)",
+          }}
+        >
 
-          </div>
+          {/* NUMBER */}
 
           <div
             style={{
-              marginTop: "45px",
-              padding: "25px",
-              backgroundColor: "#EAF6E5",
-              borderRadius: "12px",
-              textAlign: "left",
-              borderLeft: "5px solid #2F8E26",
+              width: "55px",
+              height: "55px",
+              flexShrink: 0,
+              margin: "0 auto 18px",
+              borderRadius: "50%",
+              backgroundColor: "#b04664",
+              color: "white",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "24px",
+              fontWeight: "800",
             }}
           >
-
-            <p
-              style={{
-                color: "#374151",
-                lineHeight: "1.8",
-                margin: 0,
-              }}
-            >
-              For admission enquiries, fees, eligibility, and
-              required documents, please contact Holy Faith School.
-            </p>
-
-            <a
-              href="#contact"
-              style={{
-                display: "inline-block",
-                marginTop: "18px",
-                backgroundColor: "#2F8E26",
-                color: "#FFFFFF",
-                padding: "13px 25px",
-                borderRadius: "8px",
-                textDecoration: "none",
-                fontWeight: "700",
-                cursor: "pointer",
-              }}
-            >
-              📝 Enquire About Admission
-            </a>
-
+            {index + 1}
           </div>
 
+          {/* STEP TEXT */}
+
+          <h4
+            style={{
+              fontSize: "17px",
+              lineHeight: "1.5",
+              margin: 0,
+              color: "#1f2937",
+              fontWeight: "700",
+            }}
+          >
+            {step}
+          </h4>
+
         </div>
-      </section>
+
+      ))}
+
+    </div>
+
+
+    {/* =================================================
+        ADMISSION INFORMATION BOX
+    ================================================= */}
+
+    <div
+      style={{
+        marginTop: "45px",
+        padding: "25px",
+        backgroundColor: "#EAF6E5",
+        borderRadius: "12px",
+        textAlign: "left",
+        borderLeft: "5px solid #2F8E26",
+      }}
+    >
+
+      <p
+        style={{
+          color: "#374151",
+          lineHeight: "1.8",
+          margin: 0,
+          fontSize: "16px",
+        }}
+      >
+        For admission enquiries, fees, eligibility, and
+        required documents, please contact Holy Faith School.
+      </p>
+
+
+      {/* =================================================
+          CENTER ENQUIRE BUTTON
+      ================================================= */}
+
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          marginTop: "18px",
+        }}
+      >
+
+        <a
+          href="#contact"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: "#2F8E26",
+            color: "#FFFFFF",
+            padding: "13px 25px",
+            borderRadius: "8px",
+            textDecoration: "none",
+            fontWeight: "700",
+            cursor: "pointer",
+            boxShadow: "0 5px 15px rgba(47,142,38,0.20)",
+          }}
+        >
+          📝 Enquire About Admission
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  {/* =====================================================
+      ADMISSION MOBILE CSS
+  ===================================================== */}
+
+  <style>{`
+
+    @media (max-width: 768px) {
+
+      #admission {
+        padding: 60px 20px !important;
+      }
+
+      #admission .section-heading {
+        margin-bottom: 35px !important;
+      }
+
+      #admission .section-heading h2 {
+        font-size: 32px !important;
+      }
+
+      .admission-intro {
+        width: 100% !important;
+        margin: 0 auto 45px !important;
+        text-align: left !important;
+      }
+
+      .admission-intro h3 {
+        font-size: 26px !important;
+        line-height: 1.4 !important;
+        margin-bottom: 18px !important;
+      }
+
+      .admission-intro p {
+        font-size: 16px !important;
+        line-height: 1.7 !important;
+      }
+
+      .admission-intro br {
+        display: none !important;
+      }
+
+
+      /* ================================
+         ADMISSION PROCESS
+      ================================= */
+
+      #admission > .section-container > h3 {
+        font-size: 27px !important;
+        margin-bottom: 25px !important;
+      }
+
+      .admission-steps {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+        width: 100% !important;
+      }
+
+
+      /* ================================
+         EACH ADMISSION STEP
+      ================================= */
+
+      .admission-step {
+        min-height: 90px !important;
+        width: 100% !important;
+
+        display: flex !important;
+        flex-direction: row !important;
+
+        align-items: center !important;
+
+        gap: 18px !important;
+
+        padding: 18px !important;
+
+        text-align: left !important;
+
+        border-radius: 14px !important;
+      }
+
+
+      /* NUMBER CIRCLE */
+
+      .admission-step > div {
+        width: 55px !important;
+        height: 55px !important;
+
+        min-width: 55px !important;
+        max-width: 55px !important;
+
+        margin: 0 !important;
+
+        flex-shrink: 0 !important;
+      }
+
+
+      /* STEP TEXT */
+
+      .admission-step h4 {
+        flex: 1 !important;
+
+        width: auto !important;
+
+        margin: 0 !important;
+
+        text-align: left !important;
+
+        font-size: 16px !important;
+
+        line-height: 1.5 !important;
+
+        color: #1f2937 !important;
+      }
+
+
+      /* ================================
+         INFORMATION BOX
+      ================================= */
+
+      #admission .admission-intro + h3 {
+        text-align: center !important;
+      }
+
+
+      /* ================================
+         ENQUIRE BUTTON
+      ================================= */
+
+      #admission a[href="#contact"] {
+        width: auto !important;
+        min-width: 230px !important;
+        text-align: center !important;
+      }
+
+    }
+
+
+    /* ================================
+       SMALL MOBILE
+    ================================= */
+
+    @media (max-width: 480px) {
+
+      #admission {
+        padding: 50px 14px !important;
+      }
+
+      .admission-intro h3 {
+        font-size: 24px !important;
+      }
+
+      #admission > .section-container > h3 {
+        font-size: 25px !important;
+      }
+
+      .admission-step {
+        gap: 14px !important;
+        padding: 16px !important;
+      }
+
+      .admission-step > div {
+        width: 50px !important;
+        height: 50px !important;
+        min-width: 50px !important;
+        max-width: 50px !important;
+        font-size: 21px !important;
+      }
+
+      .admission-step h4 {
+        font-size: 15px !important;
+      }
+
+      #admission .admission-intro + h3 {
+        margin-bottom: 22px !important;
+      }
+
+    }
+
+  `}</style>
+
+</section>
 
       {/* =====================================================
           GALLERY
@@ -2381,268 +2616,283 @@ ${message}`;
         </div>
       </section>
 
-      {/* =====================================================
-          FOOTER
-      ===================================================== */}
+  {/* =====================================================
+    FOOTER
+===================================================== */}
 
-      <footer
+<footer
+  style={{
+    backgroundColor: "#080b12",
+    color: "white",
+    padding: "60px 50px 20px",
+  }}
+>
+  <div className="footer-container">
+
+    {/* BRAND */}
+
+    <div>
+
+      <div
         style={{
-          backgroundColor: "#080b12",
-          color: "white",
-          padding: "60px 50px 20px",
+          display: "flex",
+          alignItems: "center",
+          gap: "12px",
         }}
       >
 
-        <div className="footer-container">
-
-          {/* BRAND */}
-
-          <div>
-
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "12px",
-              }}
-            >
-
-              <img
-                src={schoolLogo}
-                alt="Holy Faith School Logo"
-                style={{
-                  width: "50px",
-                  height: "50px",
-                  objectFit: "contain",
-                  backgroundColor: "white",
-                  borderRadius: "6px",
-                }}
-              />
-
-              <h3
-                style={{
-                  color: "white",
-                  fontSize: "22px",
-                  margin: 0,
-                }}
-              >
-                Holy Faith High School
-              </h3>
-
-            </div>
-
-            <h4
-              style={{
-                color: "#25D366",
-                fontSize: "12px",
-                textTransform: "uppercase",
-                marginTop: "25px",
-              }}
-            >
-              About Us
-            </h4>
-
-            <p
-              style={{
-                fontSize: "14px",
-                lineHeight: "1.6",
-                color: "#9ca3af",
-              }}
-            >
-              Holy Faith High School is committed to nurturing
-              students with quality education, values, innovation,
-              and holistic development.
-            </p>
-
-          </div>
-
-          {/* QUICK LINKS */}
-
-          <div>
-
-            <h4
-              style={{
-                color: "white",
-                fontSize: "16px",
-                textTransform: "uppercase",
-              }}
-            >
-              Quick Links
-            </h4>
-
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "10px",
-              }}
-            >
-
-              {footerLinks.map(([link, targetId]) => (
-
-                <a
-                  key={link}
-                  href={`#${targetId}`}
-                  style={{
-                    color: "#9ca3af",
-                    textDecoration: "none",
-                    fontSize: "14px",
-                  }}
-                >
-                  {link}
-                </a>
-
-              ))}
-
-            </div>
-
-          </div>
-
-          {/* GOOGLE MAP */}
-
-          <div>
-
-            <h4
-              style={{
-                color: "white",
-                fontSize: "16px",
-                textTransform: "uppercase",
-              }}
-            >
-              Google Map
-            </h4>
-
-            <div
-              style={{
-                width: "100%",
-                height: "180px",
-                borderRadius: "8px",
-                overflow: "hidden",
-                border: "1px solid #2d3748",
-              }}
-            >
-
-              <iframe
-                title="Holy Faith School Location Map"
-                src="https://www.google.com/maps?q=Holy%20Faith%20School%20Moghalpura%20Peddapalli&output=embed"
-                width="100%"
-                height="100%"
-                style={{
-                  border: 0,
-                }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* COPYRIGHT */}
-
-        <div
+        <img
+          src={schoolLogo}
+          alt="Holy Faith School Logo"
           style={{
-            marginTop: "50px",
-            paddingTop: "20px",
-            borderTop: "1px solid #1f2937",
-            textAlign: "center",
-            color: "#6b7280",
-            fontSize: "13px",
+            width: "50px",
+            height: "50px",
+            objectFit: "contain",
+            backgroundColor: "white",
+            borderRadius: "6px",
+          }}
+        />
+
+        <h3
+          style={{
+            color: "white",
+            fontSize: "22px",
+            margin: 0,
           }}
         >
-          © {new Date().getFullYear()} Holy Faith High School.
-          All Rights Reserved. Developed by{" "}
+          Holy Faith High School
+        </h3>
 
-          <span
-            style={{
-              color: "#3b82f6",
-              fontWeight: "700",
-            }}
-          >
-            AstroIdea Softway LLP
-          </span>
-        </div>
+      </div>
 
-      </footer>
+      <h4
+        style={{
+          color: "#25D366",
+          fontSize: "12px",
+          textTransform: "uppercase",
+          marginTop: "25px",
+        }}
+      >
+        About Us
+      </h4>
 
-      {/* =====================================================
-          IMAGE VIEWER / LIGHTBOX
-      ===================================================== */}
-
-      {selectedImage && (
-
-        <div
-          onClick={() => setSelectedImage(null)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            width: "100vw",
-            height: "100vh",
-            backgroundColor: "rgba(0, 0, 0, 0.88)",
-            zIndex: 99999,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "40px",
-            cursor: "zoom-out",
-          }}
-        >
-
-          {/* CLOSE BUTTON */}
-
-          <button
-            onClick={() => setSelectedImage(null)}
-            aria-label="Close image viewer"
-            style={{
-              position: "absolute",
-              top: "18px",
-              right: "22px",
-              width: "45px",
-              height: "45px",
-              borderRadius: "50%",
-              border: "none",
-              backgroundColor:
-                "rgba(255,255,255,0.20)",
-              color: "#ffffff",
-              fontSize: "28px",
-              lineHeight: "1",
-              cursor: "pointer",
-              zIndex: 100000,
-            }}
-          >
-            ×
-          </button>
-
-          {/* SELECTED IMAGE */}
-
-          <img
-            src={selectedImage}
-            alt="Holy Faith School"
-            onClick={(e) =>
-              e.stopPropagation()
-            }
-            style={{
-              maxWidth: "80vw",
-              maxHeight: "78vh",
-              width: "auto",
-              height: "auto",
-              objectFit: "contain",
-              objectPosition: "center",
-              display: "block",
-              borderRadius: "8px",
-              boxShadow:
-                "0 15px 50px rgba(0,0,0,0.55)",
-            }}
-          />
-
-        </div>
-
-      )}
+      <p
+        style={{
+          fontSize: "14px",
+          lineHeight: "1.6",
+          color: "#9ca3af",
+        }}
+      >
+        Holy Faith High School is committed to nurturing
+        students with quality education, values, innovation,
+        and holistic development.
+      </p>
 
     </div>
+
+
+    {/* QUICK LINKS */}
+
+    <div>
+
+      <h4
+        style={{
+          color: "white",
+          fontSize: "16px",
+          textTransform: "uppercase",
+        }}
+      >
+        Quick Links
+      </h4>
+
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "10px",
+        }}
+      >
+
+        {footerLinks.map(([link, targetId]) => (
+
+          <a
+            key={link}
+            href={`#${targetId}`}
+            style={{
+              color: "#9ca3af",
+              textDecoration: "none",
+              fontSize: "14px",
+            }}
+          >
+            {link}
+          </a>
+
+        ))}
+
+      </div>
+
+    </div>
+
+
+    {/* GOOGLE MAP */}
+
+    <div>
+
+      <h4
+        style={{
+          color: "white",
+          fontSize: "16px",
+          textTransform: "uppercase",
+        }}
+      >
+        Google Map
+      </h4>
+
+      <div
+        style={{
+          width: "100%",
+          height: "180px",
+          borderRadius: "8px",
+          overflow: "hidden",
+          border: "1px solid #2d3748",
+        }}
+      >
+
+        <iframe
+          title="Holy Faith School Location Map"
+          src="https://www.google.com/maps?q=Holy%20Faith%20School%20Moghalpura%20Peddapalli&output=embed"
+          width="100%"
+          height="100%"
+          style={{
+            border: 0,
+          }}
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  {/* =====================================================
+      COPYRIGHT
+  ===================================================== */}
+
+  <div
+    style={{
+      marginTop: "50px",
+      paddingTop: "20px",
+      borderTop: "1px solid #1f2937",
+      textAlign: "center",
+      color: "#6b7280",
+      fontSize: "13px",
+    }}
+  >
+
+    © {new Date().getFullYear()} Holy Faith High School.
+    All Rights Reserved. Developed by{" "}
+
+    {/* ASTROIDEA SOFTWAY WEBSITE LINK */}
+
+    <a
+      href="https://www.astroideasoftway.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{
+        color: "#3b82f6",
+        fontWeight: "700",
+        textDecoration: "none",
+        cursor: "pointer",
+      }}
+    >
+      AstroIdea Softway LLP
+    </a>
+
+  </div>
+
+</footer>
+
+
+{/* =====================================================
+    IMAGE VIEWER / LIGHTBOX
+===================================================== */}
+
+{selectedImage && (
+
+  <div
+    onClick={() => setSelectedImage(null)}
+    style={{
+      position: "fixed",
+      inset: 0,
+      width: "100vw",
+      height: "100vh",
+      backgroundColor: "rgba(0, 0, 0, 0.88)",
+      zIndex: 99999,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "40px",
+      cursor: "zoom-out",
+    }}
+  >
+
+    {/* CLOSE BUTTON */}
+
+    <button
+      onClick={() => setSelectedImage(null)}
+      aria-label="Close image viewer"
+      style={{
+        position: "absolute",
+        top: "18px",
+        right: "22px",
+        width: "45px",
+        height: "45px",
+        borderRadius: "50%",
+        border: "none",
+        backgroundColor:
+          "rgba(255,255,255,0.20)",
+        color: "#ffffff",
+        fontSize: "28px",
+        lineHeight: "1",
+        cursor: "pointer",
+        zIndex: 100000,
+      }}
+    >
+      ×
+    </button>
+
+
+    {/* SELECTED IMAGE */}
+
+    <img
+      src={selectedImage}
+      alt="Holy Faith School"
+      onClick={(e) =>
+        e.stopPropagation()
+      }
+      style={{
+        maxWidth: "80vw",
+        maxHeight: "78vh",
+        width: "auto",
+        height: "auto",
+        objectFit: "contain",
+        objectPosition: "center",
+        display: "block",
+        borderRadius: "8px",
+        boxShadow:
+          "0 15px 50px rgba(0,0,0,0.55)",
+      }}
+    />
+
+  </div>
+
+)}
+
+</div>
   );
 }
 
