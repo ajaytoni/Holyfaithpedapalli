@@ -42,48 +42,29 @@ import photo28 from "./Photo28.jpeg";
 import photo29 from "./Photo29.jpeg";
 import photo30 from "./Photo30.jpeg";
 import photo31 from "./Photo31.jpeg";
-
+import photo32 from "./Photo32.jpeg";
 
 // =====================================================
-// ALL GALLERY PHOTOS
-// 3 EXISTING + 31 NEW = 34 PHOTOS
+// SELECTED GALLERY PHOTOS
+// EXACTLY THESE 12 PHOTOS
+//
+// ROW 1: 5, 7, 8, 9
+// ROW 2: 10, 13, 14, 15
+// ROW 3: 19, 21, 22, 32
 // =====================================================
 const galleryPhotos = [
-  classroomImage,
-  bathukammaImage,
-  krishnashtamiImage,
-
-  photo1,
-  photo2,
-  photo3,
-  photo4,
   photo5,
-  photo6,
   photo7,
   photo8,
   photo9,
   photo10,
-  photo11,
-  photo12,
   photo13,
   photo14,
   photo15,
-  photo16,
-  photo17,
-  photo18,
   photo19,
-  photo20,
   photo21,
   photo22,
-  photo23,
-  photo24,
-  photo25,
-  photo26,
-  photo27,
-  photo28,
-  photo29,
-  photo30,
-  photo31,
+  photo32,
 ];
 
 function App() {
@@ -92,6 +73,7 @@ function App() {
   const [message, setMessage] = useState("");
   const [phone, setPhone] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(null);
 
   // =====================================================
   // WHATSAPP
@@ -153,13 +135,11 @@ ${message}`;
         overflowX: "hidden",
       }}
     >
-
       {/* =====================================================
           RESPONSIVE CSS
       ===================================================== */}
 
       <style>{`
-
         * {
           box-sizing: border-box;
         }
@@ -301,39 +281,30 @@ ${message}`;
 
         /* =====================================================
            GALLERY
-           FULL PHOTOS
+           4 COLUMNS × 3 ROWS
+           EXACTLY 12 PHOTOS
            NO CROPPING
         ===================================================== */
 
-        .gallery-grid {
+        .gallery-four-column-grid {
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 18px;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 15px;
           width: 100%;
-          align-items: stretch;
         }
 
-        .gallery-card {
+        .gallery-photo-box {
           width: 100%;
-          height: 300px;
+          height: 250px;
           overflow: hidden;
-          border-radius: 14px;
-          background: transparent;
-          border: none;
-          box-shadow: none;
+          background-color: #ffffff;
+          border-radius: 10px;
+          cursor: pointer;
           display: flex;
           align-items: center;
           justify-content: center;
-        }
-
-        .gallery-photo-wrapper {
-          width: 100%;
-          height: 100%;
-          overflow: hidden;
-          background: transparent;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          border: 1px solid #e5e7eb;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
         }
 
         .gallery-photo {
@@ -342,12 +313,8 @@ ${message}`;
           object-fit: contain;
           object-position: center;
           display: block;
-          background: transparent;
+          background-color: #ffffff;
           transition: transform 0.3s ease;
-        }
-
-        .gallery-card:hover .gallery-photo {
-          transform: scale(1.02);
         }
 
         /* =====================================================
@@ -374,6 +341,17 @@ ${message}`;
         /* =====================================================
            MOBILE
         ===================================================== */
+
+        @media (max-width: 900px) {
+          .gallery-four-column-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+          }
+
+          .gallery-photo-box {
+            height: 230px;
+          }
+        }
 
         @media (max-width: 768px) {
 
@@ -468,7 +446,7 @@ ${message}`;
             display: block !important;
             position: fixed !important;
             inset: 0 !important;
-            background-color: rgba(0, 0, 0, 0.40) !important;
+            background-color: rgba(0, 0, 0, 0.4) !important;
             z-index: 9998 !important;
           }
 
@@ -598,19 +576,14 @@ ${message}`;
 
           /* MOBILE GALLERY */
 
-          .gallery-grid {
+          .gallery-four-column-grid {
             grid-template-columns: 1fr !important;
             gap: 15px !important;
           }
 
-          .gallery-card {
-            height: 260px !important;
-            width: 100% !important;
-          }
-
-          .gallery-photo-wrapper {
-            width: 100% !important;
-            height: 100% !important;
+          .gallery-photo-box {
+            height: auto !important;
+            min-height: 250px !important;
           }
 
           .gallery-photo {
@@ -650,7 +623,6 @@ ${message}`;
             transform: translateY(0) scale(1);
           }
         }
-
       `}</style>
 
       {/* =====================================================
@@ -673,7 +645,6 @@ ${message}`;
           borderBottom: "1px solid rgba(109, 101, 101, 0.1)",
         }}
       >
-
         {/* LOGO */}
 
         <div
@@ -683,7 +654,6 @@ ${message}`;
             gap: "12px",
           }}
         >
-
           {/* DESKTOP LOGO */}
 
           <img
@@ -721,7 +691,6 @@ ${message}`;
           >
             Holy Faith School
           </h2>
-
         </div>
 
         {/* DESKTOP NAV */}
@@ -733,7 +702,6 @@ ${message}`;
             alignItems: "center",
           }}
         >
-
           {navItems.map(([item, target]) => (
             <a
               key={item}
@@ -748,7 +716,6 @@ ${message}`;
               {item}
             </a>
           ))}
-
         </div>
 
         {/* MOBILE BUTTON */}
@@ -784,7 +751,6 @@ ${message}`;
 
         {mobileMenuOpen && (
           <div className="mobile-menu-popup">
-
             {navItems.map(([item, target]) => (
               <a
                 key={item}
@@ -799,10 +765,8 @@ ${message}`;
                 </span>
               </a>
             ))}
-
           </div>
         )}
-
       </nav>
 
       {/* =====================================================
@@ -817,13 +781,10 @@ ${message}`;
           color: "#1F2937",
         }}
       >
-
         <div className="section-container">
-
           <div className="home-content">
 
             <div className="home-left">
-
               <h1
                 className="home-title"
                 style={{
@@ -889,16 +850,11 @@ ${message}`;
               >
                 Enquire Now
               </a>
-
             </div>
 
-            {/* =================================================
-                HOME RIGHT IMAGE
-                PHOTO 13 REPLACED OLD CLASSROOM IMAGE
-            ================================================= */}
+            {/* HOME IMAGE */}
 
             <div className="home-image-column">
-
               <div className="home-image-wrapper">
 
                 <div
@@ -912,18 +868,20 @@ ${message}`;
                       "0 8px 25px rgba(0,0,0,0.08)",
                   }}
                 >
-
                   <img
                     src={photo13}
                     alt="Holy Faith School"
+                    onClick={() =>
+                      setSelectedImage(photo13)
+                    }
                     style={{
                       display: "block",
                       width: "100%",
                       height: "100%",
                       objectFit: "cover",
+                      cursor: "pointer",
                     }}
                   />
-
                 </div>
 
                 {/* MOBILE POPUPS */}
@@ -942,7 +900,6 @@ ${message}`;
                       color: "white",
                     }}
                   >
-
                     <img
                       src={schoolLogo}
                       alt="School Logo"
@@ -958,7 +915,6 @@ ${message}`;
                     />
 
                     <div>
-
                       <strong
                         style={{
                           display: "block",
@@ -976,9 +932,7 @@ ${message}`;
                       >
                         Smart learning environment
                       </small>
-
                     </div>
-
                   </div>
 
                   <div
@@ -993,13 +947,11 @@ ${message}`;
                       color: "white",
                     }}
                   >
-
                     <span style={{ fontSize: "24px" }}>
                       👩‍🏫
                     </span>
 
                     <div>
-
                       <strong
                         style={{
                           display: "block",
@@ -1017,9 +969,7 @@ ${message}`;
                       >
                         Experienced teachers
                       </small>
-
                     </div>
-
                   </div>
 
                   <div
@@ -1034,13 +984,11 @@ ${message}`;
                       color: "white",
                     }}
                   >
-
                     <span style={{ fontSize: "24px" }}>
                       ⭐
                     </span>
 
                     <div>
-
                       <strong
                         style={{
                           display: "block",
@@ -1058,109 +1006,135 @@ ${message}`;
                       >
                         Learning with values
                       </small>
-
                     </div>
-
                   </div>
 
                 </div>
-
               </div>
-
             </div>
 
           </div>
-
         </div>
-
       </section>
 
-      {/* =====================================================
-          ABOUT
-      ===================================================== */}
+{/* =====================================================
+    ABOUT
+    PREMIER LEARNING + PHOTO 7
+===================================================== */}
 
-      <section
-        id="about"
+<section
+  id="about"
+  style={{
+    padding: "80px 50px",
+    backgroundColor: "#ffffff",
+    color: "#111827",
+  }}
+>
+  <div
+    className="section-container"
+    style={{
+      maxWidth: "1200px",
+      margin: "0 auto",
+    }}
+  >
+
+    {/* ABOUT HEADING */}
+    <div className="section-heading">
+      <h2
         style={{
-          padding: "80px 50px",
-          backgroundColor: "#ffffff",
+          fontSize: "36px",
+          fontWeight: "700",
           color: "#111827",
+          margin: "0 0 50px",
+          textAlign: "center",
         }}
       >
+        About Us
+      </h2>
+    </div>
 
-        <div className="section-container">
+    {/* =================================================
+        ABOUT CONTENT + PHOTO 7
+    ================================================= */}
 
-          <div className="section-heading">
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: "50px",
+        flexWrap: "wrap",
+      }}
+    >
 
-            <h2
-              style={{
-                fontSize: "36px",
-                fontWeight: "700",
-                color: "#111827",
-              }}
-            >
-              About Us
-            </h2>
+      {/* LEFT - ABOUT MATTER */}
+      <div
+        style={{
+          flex: "1 1 500px",
+          minWidth: "280px",
+        }}
+      >
+        <h3
+          style={{
+            fontSize: "30px",
+            fontWeight: "800",
+            color: "#2f8e26",
+            margin: "0 0 20px",
+          }}
+        >
+          Premier Learning!
+        </h3>
 
-          </div>
+        <p
+          style={{
+            fontSize: "17px",
+            lineHeight: "1.8",
+            color: "#374151",
+            textAlign: "left",
+            margin: 0,
+          }}
+        >
+          Holy Faith School provides quality education from Nursery to
+          Class 10, combining modern teaching methods with value-based
+          learning. We focus on holistic development, helping students
+          build knowledge, confidence, leadership, and strong character
+          to become responsible citizens of tomorrow. The primary goal
+          is to groom today's young minds into leaders of tomorrow and
+          thereby create a better society. The teaching methodology is
+          rooted in understanding and not just academic scores alone.
+        </p>
+      </div>
 
-          <div className="matter">
+      {/* RIGHT - PHOTO 7 */}
+      <div
+        style={{
+          flex: "1 1 450px",
+          minWidth: "280px",
+          display: "flex",
+          justifyContent: "center",
+        }}
+      >
+        <img
+          src={photo7}
+          alt="Holy Faith School"
+          style={{
+            width: "100%",
+            maxWidth: "520px",
+            height: "360px",
+            objectFit: "cover",
+            borderRadius: "18px",
+            display: "block",
+            boxShadow: "0 10px 30px rgba(0,0,0,0.15)",
+            cursor: "pointer",
+          }}
+          onClick={() => setSelectedImage(photo7)}
+        />
+      </div>
 
-            {[
-              [
-                "Premier Learning!",
-                `Holy Faith School provides quality education from Nursery to Class 10, combining modern teaching methods with value-based learning. We focus on holistic development, helping students build knowledge, confidence, leadership, and strong character to become responsible citizens of tomorrow. The primary goal is to groom today's young minds into leaders of tomorrow and thereby create a better society. The teaching methodology is rooted in understanding and not just academic scores alone.`,
-              ],
-              [
-                "Superior Infrastructure!",
-                `Over the years, our school has grown in both excellence and reputation by providing a safe, supportive, and modern learning environment. We have highly skilled and experienced teachers, CCTV surveillance for student safety, spacious playgrounds for sports and activities, and well-developed infrastructure with all essential amenities to support quality education and overall student development.`,
-              ],
-              [
-                "Transforming Talent into Successful Careers",
-                `Since Some Years, Holy Faith School has been rewriting the success stories of many children. We provide quality education, modern teaching methods, interactive learning, and personality development to prepare students for future competitive exams and successful careers.`,
-              ],
-            ].map(([title, text]) => (
+    </div>
 
-              <div
-                key={title}
-                style={{
-                  marginBottom: "45px",
-                }}
-              >
-
-                <h3
-                  style={{
-                    fontSize: "28px",
-                    fontWeight: "800",
-                    color: "#2f8e26",
-                    margin: "0 0 18px",
-                  }}
-                >
-                  {title}
-                </h3>
-
-                <p
-                  style={{
-                    fontSize: "17px",
-                    lineHeight: "1.8",
-                    color: "#374151",
-                    textAlign: "left",
-                    margin: 0,
-                  }}
-                >
-                  {text}
-                </p>
-
-              </div>
-
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
-
+  </div>
+</section>
       {/* =====================================================
           PROGRAMS
       ===================================================== */}
@@ -1172,11 +1146,9 @@ ${message}`;
           backgroundColor: "#F7F9F2",
         }}
       >
-
         <div className="section-container">
 
           <div className="section-heading">
-
             <h2
               style={{
                 fontSize: "36px",
@@ -1207,7 +1179,6 @@ ${message}`;
               with a strong foundation for learning, creativity,
               confidence, discipline, and overall development.
             </p>
-
           </div>
 
           <div
@@ -1219,7 +1190,6 @@ ${message}`;
               gap: "30px",
             }}
           >
-
             {[
               [
                 "Play Group",
@@ -1238,7 +1208,6 @@ ${message}`;
                 "Foundation building in English, EVS, maths, handwriting, and discipline.",
               ],
             ].map(([title, text]) => (
-
               <div
                 key={title}
                 style={{
@@ -1249,7 +1218,6 @@ ${message}`;
                   minHeight: "240px",
                 }}
               >
-
                 <span
                   style={{
                     display: "inline-block",
@@ -1287,9 +1255,7 @@ ${message}`;
                 >
                   {text}
                 </p>
-
               </div>
-
             ))}
 
             {/* 1ST TO 10TH */}
@@ -1303,7 +1269,6 @@ ${message}`;
                 minHeight: "300px",
               }}
             >
-
               <span
                 style={{
                   display: "inline-block",
@@ -1353,7 +1318,6 @@ ${message}`;
                 <li>✓ General Science</li>
                 <li>✓ Reading, Writing & Communication</li>
               </ul>
-
             </div>
 
             {/* HANDWRITING */}
@@ -1367,7 +1331,6 @@ ${message}`;
                 minHeight: "300px",
               }}
             >
-
               <span
                 style={{
                   display: "inline-block",
@@ -1404,7 +1367,6 @@ ${message}`;
                 pencil grip, increase writing speed, strengthen
                 fine motor skills, and build confidence in writing.
               </p>
-
             </div>
 
             {/* ABACUS */}
@@ -1418,7 +1380,6 @@ ${message}`;
                 minHeight: "300px",
               }}
             >
-
               <span
                 style={{
                   display: "inline-block",
@@ -1455,189 +1416,467 @@ ${message}`;
                 memory and focus, logical and analytical thinking,
                 and a strong mathematics foundation.
               </p>
-
             </div>
 
           </div>
-
         </div>
-
       </section>
 
-      {/* =====================================================
-          FACILITIES
-      ===================================================== */}
+ {/* =====================================================
+    FACILITIES
+    MODERN CLASSROOMS + PHOTO 24 TEACHERS
+===================================================== */}
 
-      <section
-        id="facilities"
+<section
+  id="facilities"
+  style={{
+    padding: "90px 50px",
+    backgroundColor: "#ffffff",
+    color: "#1F2937",
+  }}
+>
+  <div className="section-container">
+
+    {/* =================================================
+        HEADING
+    ================================================= */}
+
+    <div className="section-heading">
+      <h2
         style={{
-          padding: "90px 50px",
-          backgroundColor: "#ffffff",
-          color: "#1F2937",
+          fontSize: "36px",
+          color: "#2F8E26",
+          margin: "0 0 15px",
+          fontWeight: "700",
         }}
       >
+        Our Facilities
+      </h2>
 
-        <div className="section-container">
+      <div
+        style={{
+          width: "40px",
+          height: "4px",
+          backgroundColor: "#87D132",
+          margin: "0 auto 24px",
+          borderRadius: "10px",
+        }}
+      />
 
-          <div className="section-heading">
+      <p
+        className="section-description"
+        style={{
+          color: "#64748B",
+          fontSize: "17px",
+        }}
+      >
+        We provide a safe, supportive, and modern
+        learning environment with quality facilities that
+        encourage academic excellence, creativity, sports,
+        and overall personality development.
+      </p>
+    </div>
 
-            <h2
-              style={{
-                fontSize: "36px",
-                color: "#2F8E26",
-              }}
-            >
-              Our Facilities
-            </h2>
 
-            <div
-              style={{
-                width: "40px",
-                height: "4px",
-                backgroundColor: "#87D132",
-                margin: "0 auto 24px",
-              }}
-            />
+    {/* =================================================
+        FACILITY GRID
+    ================================================= */}
 
-            <p
-              className="section-description"
-              style={{
-                color: "#64748B",
-                fontSize: "17px",
-              }}
-            >
-              We provide a safe, supportive, and modern
-              learning environment with quality facilities that
-              encourage academic excellence, creativity, sports,
-              and overall personality development.
-            </p>
+    <div className="facility-grid">
 
-          </div>
+      {/* =================================================
+          1. MODERN CLASSROOMS
+          EXISTING CLASSROOM IMAGE
+      ================================================= */}
 
-          <div className="facility-grid">
+      <div className="facility-card">
 
-            {[
-              [
-                "🏫",
-                "Modern Classrooms",
-                "Spacious and well-maintained classrooms designed to provide students with a comfortable and focused learning environment.",
-              ],
-              [
-                "👩‍🏫",
-                "Experienced Teachers",
-                "Highly skilled and experienced teachers who guide students with care, encouragement, and modern teaching methods.",
-              ],
-              [
-                "📹",
-                "CCTV Surveillance",
-                "CCTV surveillance helps maintain a safe and secure campus environment for students, teachers, and staff.",
-              ],
-              [
-                "⚽",
-                "Spacious Playground",
-                "Spacious playground facilities encourage students to participate in sports, physical activities, and outdoor games.",
-              ],
-              [
-                "📚",
-                "Learning Resources",
-                "Quality educational resources, interactive learning materials, and supportive academic facilities help students learn effectively.",
-              ],
-              [
-                "🌟",
-                "Personality Development",
-                "We focus on communication, confidence, discipline, creativity, leadership, and overall personality development.",
-              ],
-            ].map(([icon, title, text]) => (
+        <img
+          src={classroomImage}
+          alt="Modern Classrooms"
+          loading="lazy"
+          className="facility-image"
+          onClick={() => setSelectedImage(classroomImage)}
+        />
 
-              <div
-                className="facility-card"
-                key={title}
-                style={{
-                  backgroundColor: "#FFFFFF",
-                  padding: "30px",
-                  borderRadius: "16px",
-                  border: "1px solid #E5E7EB",
-                  boxShadow:
-                    "0 8px 25px rgba(0,0,0,0.06)",
-                }}
-              >
+        <div className="facility-content">
 
-                <div
-                  style={{
-                    width: "55px",
-                    height: "55px",
-                    borderRadius: "12px",
-                    backgroundColor: "#EAF6E5",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "27px",
-                    marginBottom: "20px",
-                  }}
-                >
-                  {icon}
-                </div>
+          <h3>
+            Modern Classrooms
+          </h3>
 
-                <h3
-                  style={{
-                    fontSize: "21px",
-                    color: "#1F2937",
-                    margin: "0 0 12px",
-                  }}
-                >
-                  {title}
-                </h3>
-
-                <p
-                  style={{
-                    color: "#64748B",
-                    fontSize: "15px",
-                    lineHeight: "1.7",
-                    textAlign: "left",
-                    margin: 0,
-                  }}
-                >
-                  {text}
-                </p>
-
-              </div>
-
-            ))}
-
-          </div>
-
-          <div
-            style={{
-              marginTop: "45px",
-              backgroundColor: "#EAF6E5",
-              padding: "30px 35px",
-              borderRadius: "16px",
-              borderLeft: "5px solid #2F8E26",
-            }}
-          >
-
-            <p
-              style={{
-                color: "#374151",
-                lineHeight: "1.8",
-                margin: 0,
-                textAlign: "left",
-              }}
-            >
-              Holy Faith School has grown in excellence and
-              reputation by providing a safe, supportive, and
-              modern learning environment. Our focus is on
-              quality education, modern teaching methods,
-              interactive learning, and personality development
-              to help students build a strong foundation for
-              their future.
-            </p>
-
-          </div>
+          <p>
+            Spacious and well-maintained classrooms designed
+            to provide students with a comfortable and focused
+            learning environment.
+          </p>
 
         </div>
 
-      </section>
+      </div>
+
+
+      {/* =================================================
+          2. EXPERIENCED TEACHERS
+          PHOTO 24
+      ================================================= */}
+
+      <div className="facility-card">
+
+        <img
+          src={photo24}
+          alt="Experienced Teachers"
+          loading="lazy"
+          className="facility-image"
+          onClick={() => setSelectedImage(photo24)}
+        />
+
+        <div className="facility-content">
+
+          <h3>
+            Experienced Teachers
+          </h3>
+
+          <p>
+            Highly skilled and experienced teachers who guide
+            students with care, encouragement, and modern
+            teaching methods.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      {/* =================================================
+          3. CCTV SURVEILLANCE
+      ================================================= */}
+
+      <div className="facility-card">
+
+        <div className="facility-icon">
+          📹
+        </div>
+
+        <div className="facility-content">
+
+          <h3>
+            CCTV Surveillance
+          </h3>
+
+          <p>
+            CCTV surveillance helps maintain a safe and secure
+            campus environment for students, teachers, and staff.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      {/* =================================================
+          4. SPACIOUS PLAYGROUND
+      ================================================= */}
+
+      <div className="facility-card">
+
+        <div className="facility-icon">
+          ⚽
+        </div>
+
+        <div className="facility-content">
+
+          <h3>
+            Spacious Playground
+          </h3>
+
+          <p>
+            Spacious playground facilities encourage students
+            to participate in sports, physical activities, and
+            outdoor games.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      {/* =================================================
+          5. LEARNING RESOURCES
+      ================================================= */}
+
+      <div className="facility-card">
+
+        <div className="facility-icon">
+          📚
+        </div>
+
+        <div className="facility-content">
+
+          <h3>
+            Learning Resources
+          </h3>
+
+          <p>
+            Quality educational resources, interactive learning
+            materials, and supportive academic facilities help
+            students learn effectively.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      {/* =================================================
+          6. PERSONALITY DEVELOPMENT
+      ================================================= */}
+
+      <div className="facility-card">
+
+        <div className="facility-icon">
+          🌟
+        </div>
+
+        <div className="facility-content">
+
+          <h3>
+            Personality Development
+          </h3>
+
+          <p>
+            We focus on communication, confidence, discipline,
+            creativity, leadership, and overall personality
+            development.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    {/* =================================================
+        BOTTOM INFORMATION BOX
+    ================================================= */}
+
+    <div
+      style={{
+        marginTop: "45px",
+        backgroundColor: "#EAF6E5",
+        padding: "30px 35px",
+        borderRadius: "16px",
+        borderLeft: "5px solid #2F8E26",
+      }}
+    >
+      <p
+        style={{
+          color: "#374151",
+          lineHeight: "1.8",
+          margin: 0,
+          textAlign: "left",
+        }}
+      >
+        Holy Faith School has grown in excellence and
+        reputation by providing a safe, supportive, and
+        modern learning environment. Our focus is on
+        quality education, modern teaching methods,
+        interactive learning, and personality development
+        to help students build a strong foundation for
+        their future.
+      </p>
+    </div>
+
+  </div>
+
+
+  {/* =================================================
+      FACILITIES CSS
+  ================================================= */}
+
+  <style>{`
+
+    .facility-grid {
+      display: grid !important;
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr)) !important;
+      gap: 25px !important;
+      width: 100% !important;
+      margin-top: 45px !important;
+    }
+
+
+    /* =================================================
+       FACILITY CARD
+    ================================================= */
+
+    .facility-card {
+      background-color: #FFFFFF !important;
+      border-radius: 16px !important;
+      border: 1px solid #E5E7EB !important;
+      box-shadow:
+        0 8px 25px rgba(0,0,0,0.06) !important;
+
+      overflow: hidden !important;
+      padding: 0 !important;
+
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease !important;
+    }
+
+
+    .facility-card:hover {
+      transform: translateY(-5px) !important;
+
+      box-shadow:
+        0 12px 30px rgba(0,0,0,0.10) !important;
+    }
+
+
+    /* =================================================
+       FACILITY IMAGE
+    ================================================= */
+
+    .facility-image {
+      display: block !important;
+
+      width: 100% !important;
+      height: 220px !important;
+
+      object-fit: cover !important;
+      object-position: center !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      cursor: pointer !important;
+
+      background-color: #F7F9F2 !important;
+    }
+
+
+    /* =================================================
+       CONTENT
+    ================================================= */
+
+    .facility-content {
+      padding: 25px 30px 30px !important;
+    }
+
+
+    .facility-content h3 {
+      font-size: 21px !important;
+      color: #1F2937 !important;
+
+      margin: 0 0 12px !important;
+
+      font-weight: 700 !important;
+    }
+
+
+    .facility-content p {
+      color: #64748B !important;
+
+      font-size: 15px !important;
+
+      line-height: 1.7 !important;
+
+      text-align: left !important;
+
+      margin: 0 !important;
+    }
+
+
+    /* =================================================
+       ICONS FOR REMAINING FACILITIES
+    ================================================= */
+
+    .facility-icon {
+      width: 55px !important;
+      height: 55px !important;
+
+      border-radius: 12px !important;
+
+      background-color: #EAF6E5 !important;
+
+      display: flex !important;
+
+      align-items: center !important;
+
+      justify-content: center !important;
+
+      font-size: 27px !important;
+
+      margin: 30px 30px 0 !important;
+    }
+
+
+    /* =================================================
+       TABLET
+    ================================================= */
+
+    @media (max-width: 1000px) {
+
+      .facility-grid {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr)) !important;
+
+        gap: 22px !important;
+      }
+
+    }
+
+
+    /* =================================================
+       MOBILE
+    ================================================= */
+
+    @media (max-width: 700px) {
+
+      #facilities {
+        padding: 60px 20px !important;
+      }
+
+      .facility-grid {
+        grid-template-columns: 1fr !important;
+
+        gap: 20px !important;
+
+        margin-top: 35px !important;
+      }
+
+      .facility-image {
+        height: 230px !important;
+      }
+
+    }
+
+
+    /* =================================================
+       SMALL MOBILE
+    ================================================= */
+
+    @media (max-width: 480px) {
+
+      #facilities {
+        padding: 50px 12px !important;
+      }
+
+      .facility-grid {
+        gap: 18px !important;
+      }
+
+      .facility-image {
+        height: 210px !important;
+      }
+
+    }
+
+  `}</style>
+
+</section>
 
       {/* =====================================================
           ADMISSION
@@ -1651,11 +1890,9 @@ ${message}`;
           color: "#1F2937",
         }}
       >
-
         <div className="section-container">
 
           <div className="section-heading">
-
             <h2
               style={{
                 fontSize: "38px",
@@ -1673,11 +1910,9 @@ ${message}`;
                 margin: "0 auto",
               }}
             />
-
           </div>
 
           <div className="admission-intro">
-
             <h3
               style={{
                 fontSize: "32px",
@@ -1713,7 +1948,6 @@ ${message}`;
               process that ensures a fair and transparent
               selection for students.
             </p>
-
           </div>
 
           <h3
@@ -1728,7 +1962,6 @@ ${message}`;
           </h3>
 
           <div className="admission-steps">
-
             {[
               "Visit the school campus",
               "Collect & fill admission form",
@@ -1736,7 +1969,6 @@ ${message}`;
               "Submit required documents",
               "Confirm admission",
             ].map((step, index) => (
-
               <div
                 className="admission-step"
                 key={step}
@@ -1749,7 +1981,6 @@ ${message}`;
                   border: "2px solid #fb7185",
                 }}
               >
-
                 <div
                   style={{
                     width: "55px",
@@ -1778,11 +2009,8 @@ ${message}`;
                 >
                   {step}
                 </h4>
-
               </div>
-
             ))}
-
           </div>
 
           <div
@@ -1795,7 +2023,6 @@ ${message}`;
               borderLeft: "5px solid #2F8E26",
             }}
           >
-
             <p
               style={{
                 color: "#374151",
@@ -1806,188 +2033,318 @@ ${message}`;
               For admission enquiries, fees, eligibility, and
               required documents, please contact Holy Faith School.
             </p>
-
           </div>
 
         </div>
-
       </section>
+{/* =====================================================
+    GALLERY
+    4 COLUMNS × 3 ROWS
+    PHOTO 20 INSTEAD OF PHOTO 21
+    EQUAL 14px COLUMN + ROW SPACING
+    NO PHOTO NAMES
+    NO WHITE BOXES
+    CLICK PHOTO = LARGE VIEW
+===================================================== */}
 
-      {/* =====================================================
-          GALLERY
-          FULL PHOTOS
-          NO CROPPING
-      ===================================================== */}
+<section
+  id="gallery"
+  style={{
+    padding: "70px 20px",
+    backgroundColor: "#F7F9F2",
+    color: "#1F2937",
+    margin: 0,
+  }}
+>
+  {/* GALLERY HEADING */}
 
-      <section
-        id="gallery"
-        style={{
-          padding: "70px 20px",
-          backgroundColor: "#F7F9F2",
-          color: "#1F2937",
-        }}
-      >
+  <div
+    style={{
+      textAlign: "center",
+      marginBottom: "35px",
+    }}
+  >
+    <h2
+      style={{
+        fontSize: "38px",
+        fontWeight: "700",
+        color: "#2F8E26",
+        margin: "0 0 15px",
+      }}
+    >
+      Gallery
+    </h2>
 
-        <div
-          style={{
-            width: "100%",
-            maxWidth: "1100px",
-            margin: "0 auto",
-          }}
-        >
+    <div
+      style={{
+        width: "60px",
+        height: "4px",
+        backgroundColor: "#87D132",
+        margin: "0 auto 20px",
+        borderRadius: "10px",
+      }}
+    />
 
-          {/* GALLERY HEADING */}
+    <p
+      style={{
+        maxWidth: "850px",
+        margin: "0 auto",
+        color: "#64748B",
+        fontSize: "17px",
+        lineHeight: "1.8",
+      }}
+    >
+      A glimpse of our classrooms, celebrations,
+      activities, and memorable moments at
+      Holy Faith School, Peddapalli.
+    </p>
+  </div>
 
-          <div
-            style={{
-              textAlign: "center",
-              marginBottom: "40px",
-            }}
-          >
+  {/* =====================================================
+      PHOTO GRID
 
-            <h2
-              style={{
-                fontSize: "38px",
-                fontWeight: "700",
-                color: "#2F8E26",
-                margin: "0 0 15px",
-              }}
-            >
-              Gallery
-            </h2>
+      ROW 1:
+      Photo 5 | Photo 7 | Photo 8 | Photo 9
 
-            <div
-              style={{
-                width: "60px",
-                height: "4px",
-                backgroundColor: "#87D132",
-                margin: "0 auto 20px",
-                borderRadius: "10px",
-              }}
-            />
+      ROW 2:
+      Photo 10 | Photo 13 | Photo 14 | Photo 15
 
-            <p
-              style={{
-                maxWidth: "850px",
-                margin: "0 auto",
-                color: "#64748B",
-                fontSize: "17px",
-                lineHeight: "1.8",
-              }}
-            >
-              A glimpse of our classrooms, celebrations,
-              activities, and memorable moments at
-              Holy Faith School, Peddapalli.
-            </p>
+      ROW 3:
+      Photo 19 | Photo 20 | Photo 22 | Photo 32
+  ===================================================== */}
 
-          </div>
+  <div
+    className="school-gallery-grid"
+    style={{
+      display: "grid",
+      gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+      columnGap: "14px",
+      rowGap: "14px",
+      width: "100%",
+      maxWidth: "1400px",
+      margin: "0 auto",
+      padding: 0,
+      alignItems: "start",
+    }}
+  >
 
-          {/* ALL GALLERY PHOTOS */}
+    {/* PHOTO 5 */}
+    <img
+      src={photo5}
+      alt="Holy Faith School Gallery"
+      loading="lazy"
+      onClick={() => setSelectedImage(photo5)}
+      className="school-gallery-photo"
+    />
 
-          <div
-            style={{
-              width: "100%",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: "20px",
-            }}
-          >
+    {/* PHOTO 7 */}
+    <img
+      src={photo7}
+      alt="Holy Faith School Gallery"
+      loading="lazy"
+      onClick={() => setSelectedImage(photo7)}
+      className="school-gallery-photo"
+    />
 
-            {galleryPhotos.map((photo, index) => {
+    {/* PHOTO 8 */}
+    <img
+      src={photo8}
+      alt="Holy Faith School Gallery"
+      loading="lazy"
+      onClick={() => setSelectedImage(photo8)}
+      className="school-gallery-photo"
+    />
 
-              const smallerPhotos = [
-                3,
-                4,
-                5,
-                6,
-                10,
-                11,
-                16,
-                17,
-                30,
-              ];
+    {/* PHOTO 9 */}
+    <img
+      src={photo9}
+      alt="Holy Faith School Gallery"
+      loading="lazy"
+      onClick={() => setSelectedImage(photo9)}
+      className="school-gallery-photo"
+    />
 
-              const isSmaller =
-                smallerPhotos.includes(index);
+    {/* PHOTO 10 */}
+    <img
+      src={photo10}
+      alt="Holy Faith School Gallery"
+      loading="lazy"
+      onClick={() => setSelectedImage(photo10)}
+      className="school-gallery-photo"
+    />
 
-              return (
-                <div
-                  key={index}
-                  style={{
-                    width: isSmaller ? "600px" : "750px",
-                    maxWidth: "100%",
-                    margin: "0 auto",
-                    padding: 0,
-                    backgroundColor: "transparent",
-                    borderRadius: "12px",
-                    overflow: "hidden",
-                    lineHeight: 0,
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
+    {/* PHOTO 13 */}
+    <img
+      src={photo13}
+      alt="Holy Faith School Gallery"
+      loading="lazy"
+      onClick={() => setSelectedImage(photo13)}
+      className="school-gallery-photo"
+    />
 
-                  <img
-                    src={photo}
-                    alt={`Holy Faith School Gallery ${index + 1}`}
-                    loading="lazy"
-                    style={{
-                      display: "block",
-                      width: isSmaller ? "600px" : "750px",
-                      maxWidth: "100%",
-                      height: "auto",
-                      objectFit: "contain",
-                      objectPosition: "center",
-                      borderRadius: "12px",
-                      margin: 0,
-                      padding: 0,
-                      backgroundColor: "transparent",
-                    }}
-                  />
+    {/* PHOTO 14 */}
+    <img
+      src={photo14}
+      alt="Holy Faith School Gallery"
+      loading="lazy"
+      onClick={() => setSelectedImage(photo14)}
+      className="school-gallery-photo"
+    />
 
-                </div>
-              );
-            })}
+    {/* PHOTO 15 */}
+    <img
+      src={photo15}
+      alt="Holy Faith School Gallery"
+      loading="lazy"
+      onClick={() => setSelectedImage(photo15)}
+      className="school-gallery-photo"
+    />
 
-          </div>
+    {/* PHOTO 19 */}
+    <img
+      src={photo19}
+      alt="Holy Faith School Gallery"
+      loading="lazy"
+      onClick={() => setSelectedImage(photo19)}
+      className="school-gallery-photo"
+    />
 
-        </div>
+    {/* PHOTO 20 — REPLACED PHOTO 21 */}
+    <img
+      src={photo20}
+      alt="Holy Faith School Gallery"
+      loading="lazy"
+      onClick={() => setSelectedImage(photo20)}
+      className="school-gallery-photo"
+    />
 
-        {/* MOBILE GALLERY */}
+    {/* PHOTO 22 */}
+    <img
+      src={photo22}
+      alt="Holy Faith School Gallery"
+      loading="lazy"
+      onClick={() => setSelectedImage(photo22)}
+      className="school-gallery-photo"
+    />
 
-        <style>{`
+    {/* PHOTO 32 */}
+    <img
+      src={photo32}
+      alt="Holy Faith School Gallery"
+      loading="lazy"
+      onClick={() => setSelectedImage(photo32)}
+      className="school-gallery-photo"
+    />
 
-          @media (max-width: 768px) {
+  </div>
 
-            #gallery {
-              padding: 35px 18px !important;
-            }
+  {/* =====================================================
+      GALLERY CSS
+  ===================================================== */}
 
-            #gallery h2 {
-              font-size: 30px !important;
-            }
+  <style>{`
 
-            #gallery img {
-              width: 100% !important;
-              max-width: 100% !important;
-              height: auto !important;
-              object-fit: contain !important;
-              object-position: center !important;
-              border-radius: 10px !important;
-            }
+    .school-gallery-grid {
+      display: grid !important;
 
-            #gallery > div > div:last-child {
-              width: 100% !important;
-            }
+      grid-template-columns:
+        repeat(4, minmax(0, 1fr)) !important;
 
-          }
+      column-gap: 14px !important;
+      row-gap: 14px !important;
 
-        `}</style>
+      width: 100% !important;
+      max-width: 1400px !important;
 
-      </section>
+      margin: 0 auto !important;
+      padding: 0 !important;
 
+      align-items: start !important;
+    }
+
+    .school-gallery-photo {
+      display: block !important;
+
+      width: 100% !important;
+      height: auto !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      object-fit: contain !important;
+      object-position: center !important;
+
+      background: transparent !important;
+      border: none !important;
+      border-radius: 8px !important;
+
+      cursor: pointer !important;
+    }
+
+    /* TABLET */
+
+    @media (max-width: 1000px) {
+
+      .school-gallery-grid {
+        grid-template-columns:
+          repeat(3, minmax(0, 1fr)) !important;
+
+        column-gap: 14px !important;
+        row-gap: 14px !important;
+      }
+
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+
+      #gallery {
+        padding: 50px 12px !important;
+      }
+
+      .school-gallery-grid {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr)) !important;
+
+        column-gap: 10px !important;
+        row-gap: 10px !important;
+      }
+
+      .school-gallery-photo {
+        width: 100% !important;
+        height: auto !important;
+      }
+
+    }
+
+    /* SMALL MOBILE */
+
+    @media (max-width: 480px) {
+
+      #gallery {
+        padding: 40px 8px !important;
+      }
+
+      .school-gallery-grid {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr)) !important;
+
+        column-gap: 8px !important;
+        row-gap: 8px !important;
+      }
+
+      .school-gallery-photo {
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 6px !important;
+      }
+
+    }
+
+  `}</style>
+
+</section>
       {/* =====================================================
           CONTACT
       ===================================================== */}
@@ -2000,11 +2357,9 @@ ${message}`;
           color: "#1F2937",
         }}
       >
-
         <div className="section-container">
 
           <div className="section-heading">
-
             <h2
               style={{
                 fontSize: "36px",
@@ -2023,7 +2378,6 @@ ${message}`;
             >
               Get in touch with Holy Faith School, Peddapalli
             </p>
-
           </div>
 
           <div className="contact-container">
@@ -2039,7 +2393,6 @@ ${message}`;
                 marginBottom: "35px",
               }}
             >
-
               <h3
                 style={{
                   color: "#25D366",
@@ -2107,7 +2460,6 @@ ${message}`;
               <p style={{ color: "#9ca3af" }}>
                 Nursery to 10th Class
               </p>
-
             </div>
 
             {/* SEND MESSAGE */}
@@ -2120,7 +2472,6 @@ ${message}`;
                 borderRadius: "20px",
               }}
             >
-
               <h3
                 style={{
                   color: "#25D366",
@@ -2237,13 +2588,10 @@ ${message}`;
               >
                 💬 WhatsApp Inquiry
               </button>
-
             </div>
 
           </div>
-
         </div>
-
       </section>
 
       {/* =====================================================
@@ -2257,13 +2605,11 @@ ${message}`;
           padding: "60px 50px 20px",
         }}
       >
-
         <div className="footer-container">
 
           {/* BRAND */}
 
           <div>
-
             <div
               style={{
                 display: "flex",
@@ -2271,7 +2617,6 @@ ${message}`;
                 gap: "12px",
               }}
             >
-
               <img
                 src={schoolLogo}
                 alt="Holy Faith School Logo"
@@ -2293,7 +2638,6 @@ ${message}`;
               >
                 Holy Faith High School
               </h3>
-
             </div>
 
             <h4
@@ -2318,13 +2662,11 @@ ${message}`;
               students with quality education, values, innovation,
               and holistic development.
             </p>
-
           </div>
 
           {/* QUICK LINKS */}
 
           <div>
-
             <h4
               style={{
                 color: "white",
@@ -2342,9 +2684,7 @@ ${message}`;
                 gap: "10px",
               }}
             >
-
               {footerLinks.map(([link, targetId]) => (
-
                 <a
                   key={link}
                   href={`#${targetId}`}
@@ -2356,17 +2696,13 @@ ${message}`;
                 >
                   {link}
                 </a>
-
               ))}
-
             </div>
-
           </div>
 
           {/* GOOGLE MAP */}
 
           <div>
-
             <h4
               style={{
                 color: "white",
@@ -2386,7 +2722,6 @@ ${message}`;
                 border: "1px solid #2d3748",
               }}
             >
-
               <iframe
                 title="Holy Faith School Location Map"
                 src="https://www.google.com/maps?q=Holy%20Faith%20School%20Moghalpura%20Peddapalli&output=embed"
@@ -2399,9 +2734,7 @@ ${message}`;
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
-
             </div>
-
           </div>
 
         </div>
@@ -2429,11 +2762,81 @@ ${message}`;
           >
             AstroIdea Softway LLP
           </span>
-
         </div>
-
       </footer>
 
+      {/* =====================================================
+          IMAGE VIEWER
+          CLICK HOME OR GALLERY PHOTO
+          SMALLER LARGE VIEW
+      ===================================================== */}
+
+      {selectedImage && (
+        <div
+          onClick={() => setSelectedImage(null)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            width: "100vw",
+            height: "100vh",
+            backgroundColor: "rgba(0, 0, 0, 0.88)",
+            zIndex: 99999,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "40px",
+            cursor: "zoom-out",
+          }}
+        >
+
+          {/* CLOSE BUTTON */}
+
+          <button
+            onClick={() => setSelectedImage(null)}
+            aria-label="Close image viewer"
+            style={{
+              position: "absolute",
+              top: "18px",
+              right: "22px",
+              width: "45px",
+              height: "45px",
+              borderRadius: "50%",
+              border: "none",
+              backgroundColor: "rgba(255,255,255,0.20)",
+              color: "#ffffff",
+              fontSize: "28px",
+              lineHeight: "1",
+              cursor: "pointer",
+              zIndex: 100000,
+            }}
+          >
+            ×
+          </button>
+
+          {/* SELECTED IMAGE */}
+
+          <img
+            src={selectedImage}
+            alt="Holy Faith School"
+            onClick={(e) =>
+              e.stopPropagation()
+            }
+            style={{
+              maxWidth: "80vw",
+              maxHeight: "78vh",
+              width: "auto",
+              height: "auto",
+              objectFit: "contain",
+              objectPosition: "center",
+              display: "block",
+              borderRadius: "8px",
+              boxShadow:
+                "0 15px 50px rgba(0,0,0,0.55)",
+            }}
+          />
+
+        </div>
+      )}
     </div>
   );
 }
