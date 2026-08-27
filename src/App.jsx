@@ -1646,7 +1646,7 @@ ${message}`;
 
       </section>
 
-     {/* =====================================================
+{/* =====================================================
     ABOUT
 ===================================================== */}
 
@@ -1662,9 +1662,21 @@ ${message}`;
     className="section-container"
     style={{
       maxWidth: "1200px",
+      margin: "0 auto",
     }}
   >
-    <div className="section-heading">
+
+    {/* =====================================================
+        ABOUT HEADING
+    ===================================================== */}
+
+    <div
+      className="section-heading"
+      style={{
+        margin: 0,
+        padding: 0,
+      }}
+    >
       <h2
         style={{
           fontSize: "36px",
@@ -1678,13 +1690,37 @@ ${message}`;
       </h2>
     </div>
 
-    <div className="about-content">
+
+    {/* =====================================================
+        ABOUT CONTENT
+    ===================================================== */}
+
+    <div
+      className="about-content"
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "flex-start",
+        gap: "30px",
+        margin: 0,
+        padding: 0,
+      }}
+    >
+
+      {/* =====================================================
+          ABOUT TEXT
+      ===================================================== */}
+
       <div
+        className="about-text-column"
         style={{
           flex: "1 1 500px",
           minWidth: "280px",
+          margin: 0,
+          padding: 0,
         }}
       >
+
         <h3
           className="about-title"
           style={{
@@ -1692,6 +1728,7 @@ ${message}`;
             fontWeight: "800",
             color: "#2f8e26",
             margin: "0 0 12px",
+            lineHeight: "1.2",
           }}
         >
           Premier Learning!
@@ -1705,6 +1742,7 @@ ${message}`;
             color: "#374151",
             textAlign: "left",
             margin: 0,
+            padding: 0,
           }}
         >
           Holy Faith School provides quality education from Nursery to
@@ -1716,16 +1754,27 @@ ${message}`;
           thereby create a better society. The teaching methodology is
           rooted in understanding and not just academic scores alone.
         </p>
+
       </div>
 
+
+      {/* =====================================================
+          ABOUT IMAGE
+      ===================================================== */}
+
       <div
+        className="about-image-column"
         style={{
           flex: "1 1 450px",
           minWidth: "280px",
           display: "flex",
           justifyContent: "center",
+          alignItems: "flex-start",
+          margin: 0,
+          padding: 0,
         }}
       >
+
         <img
           src={photo7}
           alt="Holy Faith School"
@@ -1736,30 +1785,55 @@ ${message}`;
             objectFit: "cover",
             borderRadius: "18px",
             display: "block",
+            margin: 0,
+            padding: 0,
             boxShadow: "0 10px 30px rgba(0,0,0,0.15)",
             cursor: "pointer",
           }}
           onClick={() => setSelectedImage(photo7)}
         />
+
       </div>
+
     </div>
+
   </div>
 </section>
 
+
 {/* =====================================================
-    ABOUT - MOBILE SPACING ONLY
+    ABOUT - MOBILE NO DEAD SPACE
 ===================================================== */}
 
 <style>{`
+
   @media (max-width: 768px) {
+
+    /* ==========================================
+       ABOUT SECTION
+    ========================================== */
 
     #about {
       padding: 25px 18px !important;
+      margin: 0 !important;
     }
 
+
+    /* ==========================================
+       CONTAINER
+    ========================================== */
+
     #about .section-container {
+      width: 100% !important;
+      max-width: 100% !important;
       margin: 0 auto !important;
+      padding: 0 !important;
     }
+
+
+    /* ==========================================
+       HEADING
+    ========================================== */
 
     #about .section-heading {
       margin: 0 !important;
@@ -1768,32 +1842,126 @@ ${message}`;
 
     #about .section-heading h2 {
       font-size: 28px !important;
+      line-height: 1.2 !important;
       margin: 0 0 12px !important;
-    }
-
-    #about .about-content {
-      gap: 18px !important;
-      margin: 0 !important;
       padding: 0 !important;
     }
 
+
+    /* ==========================================
+       CONTENT
+       NO LARGE GAP
+    ========================================== */
+
+    #about .about-content {
+      display: flex !important;
+      flex-direction: column !important;
+      flex-wrap: nowrap !important;
+      align-items: stretch !important;
+
+      gap: 0 !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      min-height: 0 !important;
+      height: auto !important;
+    }
+
+
+    /* ==========================================
+       TEXT COLUMN
+    ========================================== */
+
+    #about .about-text-column {
+      width: 100% !important;
+      min-width: 0 !important;
+
+      flex: none !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      height: auto !important;
+      min-height: 0 !important;
+    }
+
+
+    /* ==========================================
+       TITLE
+    ========================================== */
+
     #about .about-title {
       font-size: 24px !important;
+      line-height: 1.2 !important;
+
       margin: 0 0 8px !important;
+      padding: 0 !important;
     }
+
+
+    /* ==========================================
+       PARAGRAPH
+    ========================================== */
 
     #about .about-text {
       font-size: 15px !important;
       line-height: 1.55 !important;
+
       margin: 0 !important;
+      padding: 0 !important;
+
+      height: auto !important;
+      min-height: 0 !important;
     }
 
-    #about img {
-      height: auto !important;
-      max-height: 280px !important;
+
+    /* ==========================================
+       IMAGE COLUMN
+       IMMEDIATELY AFTER TEXT
+    ========================================== */
+
+    #about .about-image-column {
+      width: 100% !important;
+      min-width: 0 !important;
+
+      flex: none !important;
+
+      display: flex !important;
+      justify-content: center !important;
+      align-items: flex-start !important;
+
       margin: 0 !important;
+      padding: 0 !important;
+
+      height: auto !important;
+      min-height: 0 !important;
     }
+
+
+    /* ==========================================
+       IMAGE
+    ========================================== */
+
+    #about .about-image-column img {
+      width: 100% !important;
+      max-width: 100% !important;
+
+      height: auto !important;
+      max-height: none !important;
+
+      object-fit: cover !important;
+
+      display: block !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      border-radius: 18px !important;
+    }
+
   }
+
 `}</style>
 
       {/* =====================================================
@@ -3015,8 +3183,7 @@ ${message}`;
         </div>
 
       </section>
-
-   {/* =====================================================
+{/* =====================================================
     FOOTER - COMPACT / TIGHT
 ===================================================== */}
 
@@ -3113,7 +3280,9 @@ ${message}`;
         QUICK LINKS
     ===================================================== */}
 
-    <div>
+    <div
+      className="footer-quick-links"
+    >
 
       <h4
         style={{
@@ -3250,69 +3419,173 @@ ${message}`;
 
 </footer>
 
-      {/* =====================================================
-          IMAGE VIEWER / LIGHTBOX
-      ===================================================== */}
 
-      {selectedImage && (
-        <div
-          onClick={() => setSelectedImage(null)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            backgroundColor: "rgba(0, 0, 0, 0.92)",
-            zIndex: 99999,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "20px",
-            cursor: "zoom-out",
-          }}
-        >
-          <button
-            onClick={() => setSelectedImage(null)}
-            aria-label="Close image"
-            style={{
-              position: "fixed",
-              top: "18px",
-              right: "20px",
-              width: "45px",
-              height: "45px",
-              borderRadius: "50%",
-              border: "none",
-              backgroundColor: "rgba(255,255,255,0.15)",
-              color: "#ffffff",
-              fontSize: "30px",
-              lineHeight: "1",
-              cursor: "pointer",
-              zIndex: 100000,
-            }}
-          >
-            ×
-          </button>
+{/* =====================================================
+    MOBILE FOOTER STYLES
+===================================================== */}
 
-          <img
-            src={selectedImage}
-            alt="Full Size View"
-            className="lightbox-image"
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              maxWidth: "90vw",
-              maxHeight: "88vh",
-              width: "auto",
-              height: "auto",
-              objectFit: "contain",
-              objectPosition: "center",
-              display: "block",
-              borderRadius: "8px",
-              boxShadow: "0 15px 50px rgba(0,0,0,0.55)",
-            }}
-          />
-        </div>
-      )}
+<style>
+  {`
+    @media (max-width: 768px) {
 
-    </div>
-  );
+      .footer-container {
+        grid-template-columns: 1fr !important;
+        gap: 22px !important;
+        text-align: center !important;
+      }
+
+      .footer-container > div {
+        width: 100% !important;
+      }
+
+      /* ==========================================
+         BRAND - CENTER
+      ========================================== */
+
+      .footer-container > div:first-child {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+      }
+
+      .footer-container > div:first-child > div:first-child {
+        justify-content: center !important;
+      }
+
+      .footer-container > div:first-child p {
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+
+
+      /* ==========================================
+         QUICK LINKS - CENTER
+      ========================================== */
+
+      .footer-quick-links {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        width: 100% !important;
+      }
+
+      .footer-quick-links h4 {
+        text-align: center !important;
+        width: 100% !important;
+      }
+
+      .footer-quick-links > div {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        width: 100% !important;
+      }
+
+      .footer-quick-links a {
+        text-align: center !important;
+      }
+
+
+      /* ==========================================
+         GOOGLE MAP - CENTER
+      ========================================== */
+
+      .footer-container > div:nth-child(3) {
+        text-align: center !important;
+      }
+
+      .footer-container > div:nth-child(3) h4 {
+        text-align: center !important;
+      }
+
+
+      /* ==========================================
+         COPYRIGHT
+      ========================================== */
+
+      footer > div:last-child {
+        text-align: center !important;
+        margin-top: 16px !important;
+        padding-top: 10px !important;
+      }
+
+    }
+  `}
+</style>
+
+
+{/* =====================================================
+    IMAGE VIEWER / LIGHTBOX
+===================================================== */}
+
+{selectedImage && (
+
+  <div
+    onClick={() => setSelectedImage(null)}
+    style={{
+      position: "fixed",
+      inset: 0,
+      backgroundColor: "rgba(0, 0, 0, 0.92)",
+      zIndex: 99999,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "20px",
+      cursor: "zoom-out",
+    }}
+  >
+
+    <button
+      onClick={() => setSelectedImage(null)}
+      aria-label="Close image"
+      style={{
+        position: "fixed",
+        top: "18px",
+        right: "20px",
+        width: "45px",
+        height: "45px",
+        borderRadius: "50%",
+        border: "none",
+        backgroundColor: "rgba(255,255,255,0.15)",
+        color: "#ffffff",
+        fontSize: "30px",
+        lineHeight: "1",
+        cursor: "pointer",
+        zIndex: 100000,
+      }}
+    >
+      ×
+    </button>
+
+    <img
+      src={selectedImage}
+      alt="Full Size View"
+      className="lightbox-image"
+      onClick={(e) => e.stopPropagation()}
+      style={{
+        maxWidth: "90vw",
+        maxHeight: "88vh",
+        width: "auto",
+        height: "auto",
+        objectFit: "contain",
+        objectPosition: "center",
+        display: "block",
+        borderRadius: "8px",
+        boxShadow: "0 15px 50px rgba(0,0,0,0.55)",
+      }}
+    />
+
+  </div>
+
+)}
+
+</div>
+);
 }
 
 export default App;
