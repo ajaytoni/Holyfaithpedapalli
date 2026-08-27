@@ -819,26 +819,89 @@ ${message}`;
           }
 
           /* =====================================================
-             ABOUT MOBILE
+             ABOUT MOBILE - SAME TIGHT ALIGNMENT AS OTHER PAGES
           ===================================================== */
 
-          .about-content {
+          #about {
+            padding: 30px 20px !important;
+            margin: 0 !important;
+          }
+
+          #about .section-container {
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+          }
+
+          #about .section-heading {
+            margin: 0 0 14px !important;
+            padding: 0 !important;
+          }
+
+          #about .section-heading h2 {
+            font-size: 29px !important;
+            line-height: 1.2 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+          }
+
+          #about .about-content {
+            display: flex !important;
             flex-direction: column !important;
-            gap: 20px !important;
+            align-items: stretch !important;
+            justify-content: flex-start !important;
+            gap: 14px !important;
+            margin: 0 !important;
+            padding: 0 !important;
           }
 
-          .about-title {
-            font-size: 24px !important;
-            margin-bottom: 10px !important;
+          #about .about-content > div:first-child {
+            width: 100% !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
           }
 
-          .about-text {
-            font-size: 15px !important;
-            line-height: 1.6 !important;
+          #about .about-title {
+            font-size: 23px !important;
+            line-height: 1.25 !important;
+            margin: 0 0 8px !important;
+            padding: 0 !important;
           }
 
-          .about-content img {
-            height: 250px !important;
+          #about .about-text {
+            font-size: 14px !important;
+            line-height: 1.5 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+          }
+
+          #about .about-content > div:last-child {
+            width: 100% !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: block !important;
+          }
+
+          #about .about-content img {
+            width: 100% !important;
+            max-width: 100% !important;
+            height: 220px !important;
+            object-fit: cover !important;
+            object-position: center !important;
+            display: block !important;
+            margin: 0 !important;
+            border-radius: 12px !important;
+          }
+
+          #about p {
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+          }
+
+          #about + section {
+            margin-top: 0 !important;
           }
 
           /* =====================================================
@@ -3151,6 +3214,68 @@ ${message}`;
   </div>
 
 </footer>
+
+      {/* =====================================================
+          IMAGE VIEWER / LIGHTBOX
+      ===================================================== */}
+
+      {selectedImage && (
+        <div
+          onClick={() => setSelectedImage(null)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            backgroundColor: "rgba(0, 0, 0, 0.92)",
+            zIndex: 99999,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "20px",
+            cursor: "zoom-out",
+          }}
+        >
+          <button
+            onClick={() => setSelectedImage(null)}
+            aria-label="Close image"
+            style={{
+              position: "fixed",
+              top: "18px",
+              right: "20px",
+              width: "45px",
+              height: "45px",
+              borderRadius: "50%",
+              border: "none",
+              backgroundColor: "rgba(255,255,255,0.15)",
+              color: "#ffffff",
+              fontSize: "30px",
+              lineHeight: "1",
+              cursor: "pointer",
+              zIndex: 100000,
+            }}
+          >
+            ×
+          </button>
+
+          <img
+            src={selectedImage}
+            alt="Full Size View"
+            className="lightbox-image"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              maxWidth: "90vw",
+              maxHeight: "88vh",
+              width: "auto",
+              height: "auto",
+              objectFit: "contain",
+              objectPosition: "center",
+              display: "block",
+              borderRadius: "8px",
+              boxShadow: "0 15px 50px rgba(0,0,0,0.55)",
+            }}
+          />
+        </div>
+      )}
+
     </div>
   );
 }
