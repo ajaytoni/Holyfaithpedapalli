@@ -1646,120 +1646,155 @@ ${message}`;
 
       </section>
 
-      {/* =====================================================
-          ABOUT
-      ===================================================== */}
+     {/* =====================================================
+    ABOUT
+===================================================== */}
 
-      <section
-        id="about"
+<section
+  id="about"
+  style={{
+    padding: "50px 50px",
+    backgroundColor: "#ffffff",
+    color: "#111827",
+  }}
+>
+  <div
+    className="section-container"
+    style={{
+      maxWidth: "1200px",
+    }}
+  >
+    <div className="section-heading">
+      <h2
         style={{
-          padding: "50px 50px",
-          backgroundColor: "#ffffff",
+          fontSize: "36px",
+          fontWeight: "700",
           color: "#111827",
+          margin: "0 0 20px",
+          textAlign: "center",
         }}
       >
+        About Us
+      </h2>
+    </div>
 
-        <div
-          className="section-container"
+    <div className="about-content">
+      <div
+        style={{
+          flex: "1 1 500px",
+          minWidth: "280px",
+        }}
+      >
+        <h3
+          className="about-title"
           style={{
-            maxWidth: "1200px",
+            fontSize: "30px",
+            fontWeight: "800",
+            color: "#2f8e26",
+            margin: "0 0 12px",
           }}
         >
+          Premier Learning!
+        </h3>
 
-          <div className="section-heading">
+        <p
+          className="about-text"
+          style={{
+            fontSize: "17px",
+            lineHeight: "1.75",
+            color: "#374151",
+            textAlign: "left",
+            margin: 0,
+          }}
+        >
+          Holy Faith School provides quality education from Nursery to
+          Class 10, combining modern teaching methods with value-based
+          learning. We focus on holistic development, helping students
+          build knowledge, confidence, leadership, and strong character
+          to become responsible citizens of tomorrow. The primary goal
+          is to groom today's young minds into leaders of tomorrow and
+          thereby create a better society. The teaching methodology is
+          rooted in understanding and not just academic scores alone.
+        </p>
+      </div>
 
-            <h2
-              style={{
-                fontSize: "36px",
-                fontWeight: "700",
-                color: "#111827",
-                margin: "0 0 20px",
-                textAlign: "center",
-              }}
-            >
-              About Us
-            </h2>
+      <div
+        style={{
+          flex: "1 1 450px",
+          minWidth: "280px",
+          display: "flex",
+          justifyContent: "center",
+        }}
+      >
+        <img
+          src={photo7}
+          alt="Holy Faith School"
+          style={{
+            width: "100%",
+            maxWidth: "520px",
+            height: "340px",
+            objectFit: "cover",
+            borderRadius: "18px",
+            display: "block",
+            boxShadow: "0 10px 30px rgba(0,0,0,0.15)",
+            cursor: "pointer",
+          }}
+          onClick={() => setSelectedImage(photo7)}
+        />
+      </div>
+    </div>
+  </div>
+</section>
 
-          </div>
+{/* =====================================================
+    ABOUT - MOBILE SPACING ONLY
+===================================================== */}
 
-          <div className="about-content">
+<style>{`
+  @media (max-width: 768px) {
 
-            <div
-              style={{
-                flex: "1 1 500px",
-                minWidth: "280px",
-              }}
-            >
+    #about {
+      padding: 25px 18px !important;
+    }
 
-              <h3
-                className="about-title"
-                style={{
-                  fontSize: "30px",
-                  fontWeight: "800",
-                  color: "#2f8e26",
-                  margin: "0 0 12px",
-                }}
-              >
-                Premier Learning!
-              </h3>
+    #about .section-container {
+      margin: 0 auto !important;
+    }
 
-              <p
-                className="about-text"
-                style={{
-                  fontSize: "17px",
-                  lineHeight: "1.75",
-                  color: "#374151",
-                  textAlign: "left",
-                  margin: 0,
-                }}
-              >
-                Holy Faith School provides quality education from Nursery to
-                Class 10, combining modern teaching methods with value-based
-                learning. We focus on holistic development, helping students
-                build knowledge, confidence, leadership, and strong character
-                to become responsible citizens of tomorrow. The primary goal
-                is to groom today's young minds into leaders of tomorrow and
-                thereby create a better society. The teaching methodology is
-                rooted in understanding and not just academic scores alone.
-              </p>
+    #about .section-heading {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
 
-            </div>
+    #about .section-heading h2 {
+      font-size: 28px !important;
+      margin: 0 0 12px !important;
+    }
 
-            <div
-              style={{
-                flex: "1 1 450px",
-                minWidth: "280px",
-                display: "flex",
-                justifyContent: "center",
-              }}
-            >
+    #about .about-content {
+      gap: 18px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
 
-              <img
-                src={photo7}
-                alt="Holy Faith School"
-                style={{
-                  width: "100%",
-                  maxWidth: "520px",
-                  height: "340px",
-                  objectFit: "cover",
-                  borderRadius: "18px",
-                  display: "block",
-                  boxShadow:
-                    "0 10px 30px rgba(0,0,0,0.15)",
-                  cursor: "pointer",
-                }}
-                onClick={() =>
-                  setSelectedImage(photo7)
-                }
-              />
+    #about .about-title {
+      font-size: 24px !important;
+      margin: 0 0 8px !important;
+    }
 
-            </div>
+    #about .about-text {
+      font-size: 15px !important;
+      line-height: 1.55 !important;
+      margin: 0 !important;
+    }
 
-          </div>
-
-        </div>
-
-      </section>
+    #about img {
+      height: auto !important;
+      max-height: 280px !important;
+      margin: 0 !important;
+    }
+  }
+`}</style>
 
       {/* =====================================================
           PROGRAMS
